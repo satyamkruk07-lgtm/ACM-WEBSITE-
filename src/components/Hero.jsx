@@ -302,9 +302,7 @@ const Hero = () => {
                   
                   <Suspense fallback={null}>
                     <Float speed={2} rotationIntensity={0.2} floatIntensity={1.5}>
-                      <Center>
-                        <RobotModel />
-                      </Center>
+                      <RobotModel />
                     </Float>
                     <ContactShadows position={[0, -4, 0]} opacity={0.6} scale={20} blur={2} far={4} />
                   </Suspense>
