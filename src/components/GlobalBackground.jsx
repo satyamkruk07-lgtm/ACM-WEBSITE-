@@ -4,7 +4,7 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 const GlobalBackground = () => {
   const canvasRef = useRef(null);
 
-  // High-performance Framer Motion tracking for the spotlight
+  // 1. Mouse-following Glow Tracking
   const mouseX = useMotionValue(typeof window !== 'undefined' ? window.innerWidth / 2 : 0);
   const mouseY = useMotionValue(typeof window !== 'undefined' ? window.innerHeight / 2 : 0);
 
@@ -21,7 +21,7 @@ const GlobalBackground = () => {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [mouseX, mouseY]);
 
-  // CANVAS: Tech Network & Particles
+  // 2 & 5. Floating Tech Particles & Connection Lines (Tech Network)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -40,19 +40,20 @@ const GlobalBackground = () => {
       constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 0.2; 
-        this.vy = (Math.random() - 0.5) * 0.2;
-        // Radius between 1 and 2 gives diameter between 2px and 4px
-        this.radius = Math.random() * 1 + 1; 
-        // Opacity between 0.2 and 0.5
-        this.baseAlpha = Math.random() * 0.3 + 0.2; 
+        // Slow float
+        this.vx = (Math.random() - 0.5) * 0.15;
+        this.vy = (Math.random() - 0.5) * 0.15;
+        // 2px-4px diameter (radius 1-2)
+        this.radius = Math.random() * 1 + 1;
+        // Opacity 0.2 - 0.5
+        this.baseAlpha = Math.random() * 0.3 + 0.2;
       }
 
       update() {
         this.x += this.vx;
         this.y += this.vy;
 
-        // Wrap around smoothly
+        // Wrap around
         if (this.x < 0) this.x = canvas.width;
         if (this.x > canvas.width) this.x = 0;
         if (this.y < 0) this.y = canvas.height;
@@ -62,24 +63,28 @@ const GlobalBackground = () => {
       draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(168, 85, 247, ${this.baseAlpha})`; // Subtle purple/white tech dots
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.baseAlpha})`;
         ctx.fill();
       }
     }
 
     const initParticles = () => {
       particles = [];
-      const numParticles = window.innerWidth < 768 ? 30 : 60; 
+      // Minimal quantity
+      const numParticles = window.innerWidth < 768 ? 20 : 45;
       for (let i = 0; i < numParticles; i++) particles.push(new Particle());
     };
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
-      // Update particles
-      particles.forEach(p => p.update());
-      
-      // Draw Connection Lines
+      // Update & Draw Nodes
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+
+      // Draw Connection Lines (Tech Network)
       ctx.lineWidth = 0.5;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
@@ -88,18 +93,16 @@ const GlobalBackground = () => {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < 150) {
-            const alpha = (1 - dist / 150) * 0.15; // Extremely subtle lines
+            // Fade out the line based on distance
+            const lineAlpha = (1 - dist / 150) * 0.15;
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(59, 130, 246, ${alpha})`; // Blueish tech lines
+            ctx.strokeStyle = `rgba(255, 255, 255, ${lineAlpha})`;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
             ctx.stroke();
           }
         }
       }
-
-      // Draw dots on top
-      particles.forEach(p => p.draw());
 
       animationId = requestAnimationFrame(animate);
     };
@@ -117,59 +120,48 @@ const GlobalBackground = () => {
   return (
     <div className="fixed inset-0 z-[-1] overflow-hidden bg-[#000000] pointer-events-none">
       
-      {/* LAYER 1: Ambient Glow Layers (Hardly Visible) */}
-      <div className="absolute inset-0 z-0">
-        {/* Top Right Blue Glow */}
-        <div 
-          className="absolute -top-[20%] -right-[10%] w-[70vw] h-[70vw] rounded-full mix-blend-screen" 
-          style={{ 
-            backgroundColor: 'rgba(59,130,246,0.12)',
-            filter: 'blur(400px)',
-            transform: 'translateZ(0)' // Hardware acceleration
-          }}
-        />
-        
-        {/* Bottom Left Purple Glow */}
-        <div 
-          className="absolute -bottom-[20%] -left-[10%] w-[60vw] h-[60vw] rounded-full mix-blend-screen" 
-          style={{ 
-            backgroundColor: 'rgba(168,85,247,0.10)',
-            filter: 'blur(400px)',
-            transform: 'translateZ(0)'
-          }}
-        />
-      </div>
+      {/* 4. Ambient Glow Layers */}
+      {/* Top Right Blue Glow */}
+      <div 
+        className="absolute -top-[10%] -right-[10%] w-[60vw] h-[60vw] bg-[#3B82F6] rounded-full mix-blend-screen pointer-events-none" 
+        style={{ opacity: 0.12, filter: 'blur(400px)' }} 
+      />
+      
+      {/* Bottom Left Purple Glow */}
+      <div 
+        className="absolute -bottom-[10%] -left-[10%] w-[50vw] h-[50vw] bg-[#A855F7] rounded-full mix-blend-screen pointer-events-none" 
+        style={{ opacity: 0.10, filter: 'blur(400px)' }} 
+      />
 
-      {/* LAYER 2: Animated Perspective Grid at Bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-[50vh] z-10 overflow-hidden opacity-[0.05]">
-        <div 
-          className="absolute inset-0 w-full h-[200%] origin-bottom"
+      {/* 3. Animated Grid at Bottom (Perspective) */}
+      <div className="absolute bottom-0 left-0 w-full h-[50vh] z-0 overflow-hidden pointer-events-none" style={{ perspective: '1000px' }}>
+        <motion.div 
+          className="absolute inset-[-100%] w-[300%] h-[300%]"
           style={{
-            backgroundImage: `
-              linear-gradient(to right, #ffffff 1px, transparent 1px),
-              linear-gradient(to top, #ffffff 1px, transparent 1px)
-            `,
             backgroundSize: '40px 40px',
-            transform: 'perspective(500px) rotateX(60deg) translateY(50px)',
+            backgroundImage: 'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)',
+            transformOrigin: 'top center',
+            transform: 'rotateX(75deg) translateY(-20%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, transparent 10%, black 80%, transparent 100%)',
+            maskImage: 'linear-gradient(to bottom, transparent 10%, black 80%, transparent 100%)',
           }}
-        >
-          {/* Fades out at the top of the grid to disappear smoothly */}
-          <div className="absolute inset-0 bg-gradient-to-t from-transparent to-[#000000]" />
-        </div>
+          animate={{ y: [0, 40] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+        />
       </div>
 
-      {/* LAYER 3: Canvas (Tech Network) */}
-      <div className="absolute inset-0 z-20">
+      {/* 2 & 5. Tech Network Canvas */}
+      <div className="absolute inset-0 z-10">
         <canvas ref={canvasRef} className="w-full h-full" />
       </div>
 
-      {/* LAYER 4: Mouse Spotlight */}
+      {/* 1. Mouse-following Glow */}
       <motion.div
-        className="absolute inset-0 z-30 pointer-events-none"
+        className="absolute inset-0 z-20 pointer-events-none mix-blend-screen"
         style={{
           background: useTransform(
             [smoothX, smoothY],
-            ([x, y]) => `radial-gradient(circle at ${x}px ${y}px, rgba(59,130,246,0.15), transparent 300px)`
+            ([x, y]) => `radial-gradient(300px circle at ${x}px ${y}px, rgba(59,130,246,0.15), transparent)`
           )
         }}
       />

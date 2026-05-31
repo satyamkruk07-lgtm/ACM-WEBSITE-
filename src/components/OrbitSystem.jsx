@@ -46,7 +46,7 @@ const OrbitSystem = () => {
       [1, 2, 3].forEach(layer => {
         ctx.beginPath();
         ctx.arc(centerX, centerY, ORBIT_RADII[layer], 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
         ctx.lineWidth = layer === 2 ? 1.5 : 1;
         if (layer === 3) ctx.setLineDash([5, 10]);
         else ctx.setLineDash([]);
