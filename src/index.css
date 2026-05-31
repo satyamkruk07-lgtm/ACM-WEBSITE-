@@ -3,7 +3,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0B1020;
+  --color-background: #000000;
   --color-primary: #2563EB;
   --color-secondary: #38BDF8;
   --color-accent: #8B5CF6;
