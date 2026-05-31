@@ -147,7 +147,7 @@ const Hero = () => {
               className="text-5xl md:text-7xl lg:text-6xl xl:text-7xl font-heading font-black leading-[1.1] mb-6 overflow-hidden"
             >
               <div className="word inline-block opacity-0 translate-y-[50px]">BUILD.</div><br/>
-              <div className="word inline-block opacity-0 translate-y-[50px] text-gradient">INNOVATE.</div><br/>
+              <div className="word inline-block opacity-0 translate-y-[50px] text-primary">INNOVATE.</div><br/>
               <div className="word inline-block opacity-0 translate-y-[50px]">LEAD.</div>
             </h1>
             
@@ -210,7 +210,7 @@ const Hero = () => {
               })}
             </div>
 
-            {/* Central Logo with 3D Mouse Follow */}
+            {/* Central Robot with 3D Mouse Follow */}
             <motion.div 
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
@@ -219,21 +219,14 @@ const Hero = () => {
                 rotateY: springY,
                 transformStyle: 'preserve-3d'
               }}
-              className="relative z-10 perspective-1000 w-48 h-48 md:w-64 md:h-64 flex items-center justify-center cursor-pointer"
+              className="relative z-10 perspective-1000 w-[280px] h-[280px] md:w-[400px] md:h-[400px] flex items-center justify-center cursor-pointer"
             >
-              {/* Inner glowing container representing the diamond logo from mockup */}
-              <motion.div 
-                animate={{ boxShadow: ['0 0 40px rgba(37,99,235,0.4)', '0 0 80px rgba(56,189,248,0.6)', '0 0 40px rgba(37,99,235,0.4)'] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="w-full h-full relative flex items-center justify-center rounded-2xl bg-[#0a1128]/80 backdrop-blur-md border border-primary/30"
+              <motion.img 
+                src="/robot_hero.png" 
+                alt="ACM Robot Mascot" 
+                className="w-full h-full object-contain filter drop-shadow-[0_0_30px_rgba(37,99,235,0.5)]"
                 style={{ transform: 'translateZ(50px)' }}
-              >
-                <img 
-                  src="/logo.png" 
-                  alt="Shivalik College ACM Logo" 
-                  className="w-32 h-32 md:w-40 md:h-40 object-contain filter drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]"
-                />
-              </motion.div>
+              />
             </motion.div>
           </div>
 
