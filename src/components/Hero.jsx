@@ -17,27 +17,20 @@ const ORBIT_NODES = [
 ];
 
 function RobotModel() {
-  const { scene, animations } = useGLTF('/robot.glb');
+  const { scene, animations } = useGLTF('https://vazxmixjsiawhamofees.supabase.co/storage/v1/object/public/models/bot/model.gltf');
   const { actions } = useAnimations(animations, scene);
   
   useEffect(() => {
     if (actions) {
-      if (actions['Wave']) {
-        actions['Wave'].reset().fadeIn(0.5).play();
-        setTimeout(() => {
-          actions['Wave'].fadeOut(0.5);
-          if (actions['Idle']) actions['Idle'].reset().fadeIn(0.5).play();
-        }, 4000);
-      } else if (actions['Idle']) {
-        actions['Idle'].play();
-      } else {
-        const firstAction = Object.values(actions)[0];
-        if (firstAction) firstAction.play();
+      const actionNames = Object.keys(actions);
+      if (actionNames.length > 0) {
+        // Play the default animation (usually floating/idle)
+        actions[actionNames[0]].play();
       }
     }
   }, [actions]);
 
-  return <primitive object={scene} scale={3.5} position={[0, -2, 0]} />;
+  return <primitive object={scene} scale={2} position={[0, -1.5, 0]} />;
 }
 
 const Hero = () => {
