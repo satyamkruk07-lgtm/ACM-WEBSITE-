@@ -175,11 +175,11 @@ const Hero = () => {
 
       <div className="container mx-auto px-6 relative z-10 flex-grow flex flex-col justify-center">
         
-        {/* 3-ZONE LAYOUT */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-12 xl:gap-4 items-center">
+        {/* 2-ZONE LAYOUT */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-12 xl:gap-8 items-center">
           
           {/* LEFT ZONE: Typography & CTA */}
-          <div className="xl:col-span-4 order-2 xl:order-1 flex flex-col items-center xl:items-start text-center xl:text-left mt-12 xl:mt-0">
+          <div className="xl:col-span-6 order-2 xl:order-1 flex flex-col items-center xl:items-start text-center xl:text-left mt-12 xl:mt-0">
             <span className="text-secondary font-mono tracking-widest text-sm uppercase mb-6 font-semibold tracking-[0.2em] bg-secondary/10 px-4 py-1.5 rounded-full border border-secondary/20 inline-block">
               Welcome to ACM
             </span>
@@ -228,8 +228,8 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* CENTER ZONE: Interactive Ecosystem */}
-          <div className="xl:col-span-4 order-1 xl:order-2 flex justify-center items-center h-[400px] xl:h-[600px] relative mt-10 xl:mt-0">
+          {/* RIGHT ZONE: Interactive Ecosystem */}
+          <div className="xl:col-span-6 order-1 xl:order-2 flex justify-center items-center h-[400px] xl:h-[600px] relative mt-10 xl:mt-0">
             
             {/* Outer Orbit Rings */}
             <div className="absolute w-[320px] h-[320px] md:w-[450px] md:h-[450px] xl:w-[450px] xl:h-[450px] rounded-full border border-white/10 border-dashed animate-[spin_60s_linear_infinite]" />
@@ -304,51 +304,6 @@ const Hero = () => {
                 <div className="absolute bottom-1/2 left-[10%] w-[80%] h-[200px] bg-gradient-to-t from-[#00D4FF]/30 to-transparent blur-[5px]" style={{ transform: 'rotateX(75deg) translateZ(1px)', clipPath: 'polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%)' }} />
               </div>
             </div>
-          </div>
-
-          {/* RIGHT ZONE: Floating Event Cards */}
-          <div className="xl:col-span-4 order-3 flex flex-col gap-6 w-full max-w-sm mx-auto xl:max-w-none xl:mx-0 mt-12 xl:mt-0">
-            {/* Card 1 */}
-            <motion.div 
-              animate={{ y: [-10, 10, -10] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="glass-card p-6 border-l-4 border-l-[#8B5CF6] hover:border-l-secondary transition-colors group cursor-pointer shadow-[0_0_30px_rgba(139,92,246,0.1)] hover:shadow-[0_0_40px_rgba(139,92,246,0.2)]"
-            >
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#8B5CF6] font-bold mb-1 block">Upcoming Workshop</span>
-                  <h3 className="text-xl font-heading font-bold text-white">AI & ML Bootcamp</h3>
-                </div>
-                <div className="w-10 h-10 rounded-lg bg-[#8B5CF6]/10 flex items-center justify-center text-[#8B5CF6] group-hover:scale-110 transition-transform">
-                  <FiBox className="text-xl" />
-                </div>
-              </div>
-              <div className="flex items-center justify-between text-muted text-sm mt-6">
-                <span className="flex items-center gap-2"><FiCalendar /> 15 June, 2026</span>
-                <FiArrowRight className="text-white opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300" />
-              </div>
-            </motion.div>
-
-            {/* Card 2 */}
-            <motion.div 
-              animate={{ y: [10, -10, 10] }}
-              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="glass-card p-6 border-l-4 border-l-primary hover:border-l-secondary transition-colors group cursor-pointer shadow-[0_0_30px_rgba(37,99,235,0.1)] hover:shadow-[0_0_40px_rgba(37,99,235,0.2)]"
-            >
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <span className="text-[10px] uppercase tracking-wider text-primary font-bold mb-1 block">Hackathon</span>
-                  <h3 className="text-xl font-heading font-bold text-white">36 Hours Challenge</h3>
-                </div>
-                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
-                  <BsTrophy className="text-xl" />
-                </div>
-              </div>
-              <div className="flex items-center justify-between text-muted text-sm mt-6">
-                <span className="flex items-center gap-2"><FiCalendar /> 22 June, 2026</span>
-                <FiArrowRight className="text-white opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300" />
-              </div>
-            </motion.div>
           </div>
 
         </div>
