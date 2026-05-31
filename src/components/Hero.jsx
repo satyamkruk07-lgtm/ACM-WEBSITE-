@@ -19,7 +19,7 @@ const ORBIT_NODES = [
 import * as THREE from 'three';
 
 function RobotModel() {
-  const { scene, animations } = useGLTF('/robot.glb');
+  const { scene, animations } = useGLTF('/feltronic.glb');
   const { actions } = useAnimations(animations, scene);
   
   useEffect(() => {
@@ -31,7 +31,7 @@ function RobotModel() {
     }
   }, [actions, scene]);
 
-  return <primitive object={scene} scale={35} position={[0, -2, 0]} />;
+  return <primitive object={scene} scale={2.5} position={[0, -2, 0]} />;
 }
 
 const Hero = () => {
