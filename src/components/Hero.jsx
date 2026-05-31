@@ -23,16 +23,16 @@ function RobotModel() {
   const { actions } = useAnimations(animations, scene);
   
   useEffect(() => {
-    // Forcefully make the robot white
+    // Forcefully make the robot white by completely replacing its materials
     scene.traverse((child) => {
       if (child.isMesh) {
-        // Set base color to pure white
-        child.material.color = new THREE.Color(0xffffff);
-        // Adjust material properties so it reflects light brightly
-        child.material.metalness = 0.2;
-        child.material.roughness = 0.2;
-        // Add a slight emissive glow so it can never be completely pitch black
-        child.material.emissive = new THREE.Color(0x222222);
+        // Create a brand new material to completely discard any dark textures/maps from the GLB
+        child.material = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          metalness: 0.2,
+          roughness: 0.2,
+          emissive: 0x222222
+        });
       }
     });
 
@@ -44,7 +44,7 @@ function RobotModel() {
     }
   }, [scene, actions]);
 
-  return <primitive object={scene} scale={25} />;
+  return <primitive object={scene} scale={35} position={[0, -2, 0]} />;
 }
 
 const Hero = () => {
