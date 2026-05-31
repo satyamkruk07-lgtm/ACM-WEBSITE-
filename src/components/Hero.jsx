@@ -43,7 +43,7 @@ function RobotModel() {
       // Slide in from right (x=10)
       groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, 0, 0.05);
       // Bob up and down simulating a futuristic walk/hover
-      groupRef.current.position.y = -1.5 + Math.abs(Math.sin(state.clock.elapsedTime * 10)) * 0.3;
+      groupRef.current.position.y = -2.5 + Math.abs(Math.sin(state.clock.elapsedTime * 10)) * 0.3;
       // Slight rotation wobble
       groupRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 10) * 0.1;
     } else {
@@ -52,12 +52,12 @@ function RobotModel() {
       groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, 0, 0.1);
       
       // Gentle floating idle animation
-      groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, -1.5 + Math.sin(state.clock.elapsedTime * 2) * 0.1, 0.1);
+      groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, -2.5 + Math.sin(state.clock.elapsedTime * 2) * 0.1, 0.1);
     }
   });
 
   return (
-    <group ref={groupRef} position={[10, -1.5, 0]}>
+    <group ref={groupRef} position={[10, -2.5, 0]}>
       <primitive object={scene} scale={1.0} />
       
       {/* Holographic Face Screen Override */}
