@@ -144,7 +144,7 @@ const Hero = () => {
             
             <h1 
               ref={headlineRef}
-              className="text-5xl md:text-7xl lg:text-6xl xl:text-7xl font-heading font-black leading-[1.1] mb-6 overflow-hidden"
+              className="text-5xl md:text-7xl lg:text-6xl xl:text-7xl font-heading font-black leading-[1.1] mb-6 pb-4"
             >
               <div className="word inline-block opacity-0 translate-y-[50px]">BUILD.</div><br/>
               <div className="word inline-block opacity-0 translate-y-[50px] text-primary">INNOVATE.</div><br/>
@@ -211,12 +211,10 @@ const Hero = () => {
             </div>
 
             {/* Central Robot with Platform */}
-            <div className="relative z-10 perspective-1000 w-[280px] h-[350px] md:w-[400px] md:h-[500px] flex flex-col items-center justify-end mt-10 md:mt-0">
+            <div className="relative z-10 perspective-1000 w-[280px] h-[350px] md:w-[350px] md:h-[450px] flex flex-col items-center justify-end mt-10 md:mt-0 pointer-events-none">
               
               {/* Floating Robot */}
               <motion.div 
-                onMouseMove={handleMouseMove}
-                onMouseLeave={handleMouseLeave}
                 animate={{ y: [-15, 15, -15] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                 style={{
@@ -225,13 +223,18 @@ const Hero = () => {
                   transformStyle: 'preserve-3d',
                   zIndex: 20
                 }}
-                className="w-full h-full absolute top-0 left-0 flex items-center justify-center cursor-pointer"
+                className="w-full h-full absolute top-0 left-0 flex items-center justify-center pointer-events-none"
               >
                 <motion.img 
                   src="/robot_hero.png" 
                   alt="ACM Robot Mascot" 
-                  className="w-[90%] h-[90%] object-contain filter drop-shadow-[0_0_30px_rgba(37,99,235,0.6)]"
-                  style={{ transform: 'translateZ(50px)' }}
+                  className="w-[120%] h-[120%] object-contain filter drop-shadow-[0_0_40px_rgba(37,99,235,0.8)]"
+                  style={{ 
+                    transform: 'translateZ(50px)',
+                    mixBlendMode: 'screen',
+                    WebkitMaskImage: 'radial-gradient(circle at center, black 50%, transparent 80%)',
+                    maskImage: 'radial-gradient(circle at center, black 50%, transparent 80%)'
+                  }}
                 />
               </motion.div>
 
