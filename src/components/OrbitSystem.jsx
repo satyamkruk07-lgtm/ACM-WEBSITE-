@@ -210,7 +210,7 @@ const OrbitSystem = () => {
         {/* 5 FLOATING DOMAIN CARDS */}
         {DOMAINS.map((domain, index) => {
           // Calculate circular positions mathematically
-          const radius = window.innerWidth < 768 ? 150 : 350; // Responsive radius
+          const radius = typeof window !== 'undefined' && window.innerWidth < 768 ? 150 : 350; // Responsive radius
           const radian = (domain.angle * Math.PI) / 180;
           const x = Math.cos(radian) * radius;
           const y = Math.sin(radian) * radius;
@@ -218,12 +218,16 @@ const OrbitSystem = () => {
           const isAnyHovered = hoveredDomain !== null;
 
           return (
-            <motion.div
-              id={`domain-${domain.id}`}
-              key={domain.id}
+            <div
+              key={`wrapper-${domain.id}`}
               className="absolute top-1/2 left-1/2 z-30"
-              style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` }}
-              initial={{ y: 0 }}
+              style={{
+                transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`
+              }}
+            >
+              <motion.div
+                id={`domain-${domain.id}`}
+                initial={{ y: 0 }}
               animate={{ 
                 y: isHovered ? -10 : [0, -15, 0], // Bobbing effect when not hovered
                 scale: isHovered ? 1.05 : (isAnyHovered ? 0.95 : 1),
@@ -283,7 +287,8 @@ const OrbitSystem = () => {
 
               </div>
             </motion.div>
-          );
+          </div>
+        );
         })}
       </div>
     </section>
