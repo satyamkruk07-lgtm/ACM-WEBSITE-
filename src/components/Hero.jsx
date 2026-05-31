@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, Suspense } from 'react';
+import React, { useEffect, useRef, Suspense, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, OrbitControls, Float, Center, Environment, useAnimations, ContactShadows } from '@react-three/drei';
 import anime from 'animejs';
 import { FiArrowRight, FiArrowDown, FiCalendar, FiCode, FiUsers, FiBox, FiCheckCircle } from 'react-icons/fi';
@@ -16,22 +16,60 @@ const ORBIT_NODES = [
   { icon: '📄', label: 'Content', angle: 300 },
 ];
 
+import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 
 function RobotModel() {
-  const { scene, animations } = useGLTF('/feltronic.glb');
-  const { actions } = useAnimations(animations, scene);
+  const { scene } = useGLTF('/feltronic.glb');
+  const groupRef = useRef();
+  const [sequence, setSequence] = useState('walking');
   
   useEffect(() => {
-    if (actions) {
-      const actionNames = Object.keys(actions);
-      if (actionNames.length > 0) {
-        actions[actionNames[0]].play();
-      }
-    }
-  }, [actions, scene]);
+    // Walk in for 2 seconds, show logo for 5 seconds, then go normal
+    const walkTimer = setTimeout(() => {
+      setSequence('logo');
+      const logoTimer = setTimeout(() => {
+        setSequence('normal');
+      }, 5000);
+      return () => clearTimeout(logoTimer);
+    }, 2000);
+    return () => clearTimeout(walkTimer);
+  }, []);
 
-  return <primitive object={scene} scale={1.0} position={[0, -1.5, 0]} />;
+  useFrame((state) => {
+    if (!groupRef.current) return;
+    
+    if (sequence === 'walking') {
+      // Slide in from right (x=10)
+      groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, 0, 0.05);
+      // Bob up and down simulating a futuristic walk/hover
+      groupRef.current.position.y = -1.5 + Math.abs(Math.sin(state.clock.elapsedTime * 10)) * 0.3;
+      // Slight rotation wobble
+      groupRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 10) * 0.1;
+    } else {
+      // Settle into center and normal orientation
+      groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, 0, 0.1);
+      groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, 0, 0.1);
+      
+      // Gentle floating idle animation
+      groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, -1.5 + Math.sin(state.clock.elapsedTime * 2) * 0.1, 0.1);
+    }
+  });
+
+  return (
+    <group ref={groupRef} position={[10, -1.5, 0]}>
+      <primitive object={scene} scale={1.0} />
+      
+      {/* Holographic Face Screen Override */}
+      {sequence === 'logo' && (
+        <Html position={[0, 1.8, 1.0]} transform center>
+          <div className="bg-[#0B1020]/90 backdrop-blur-md border border-[#00D4FF] rounded-xl px-4 py-2 shadow-[0_0_30px_rgba(0,212,255,0.8)] flex flex-col items-center justify-center pointer-events-none">
+            <span className="text-[#00D4FF] font-black text-3xl tracking-widest font-heading drop-shadow-[0_0_10px_#00D4FF]">ACM</span>
+          </div>
+        </Html>
+      )}
+    </group>
+  );
 }
 
 const Hero = () => {
