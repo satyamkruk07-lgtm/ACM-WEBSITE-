@@ -134,24 +134,24 @@ const Hero = () => {
       <div className="container mx-auto px-6 relative z-10 flex-grow flex flex-col justify-center">
         
         {/* 3-ZONE LAYOUT */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-8 xl:gap-12 items-center">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-12 xl:gap-4 items-center">
           
           {/* LEFT ZONE: Typography & CTA */}
-          <div className="flex flex-col items-center lg:items-start text-center lg:text-left mt-12 lg:mt-0 z-20">
+          <div className="xl:col-span-4 order-2 xl:order-1 flex flex-col items-center xl:items-start text-center xl:text-left mt-12 xl:mt-0">
             <span className="text-secondary font-mono tracking-widest text-sm uppercase mb-6 font-semibold tracking-[0.2em] bg-secondary/10 px-4 py-1.5 rounded-full border border-secondary/20 inline-block">
               Welcome to ACM
             </span>
             
             <h1 
               ref={headlineRef}
-              className="text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-heading font-black leading-tight mb-6 pb-2"
+              className="text-5xl md:text-7xl lg:text-6xl xl:text-7xl font-heading font-black leading-[1.1] mb-6 overflow-hidden"
             >
               <div className="word inline-block opacity-0 translate-y-[50px]">BUILD.</div><br/>
-              <div className="word inline-block opacity-0 translate-y-[50px] text-gradient py-1">INNOVATE.</div><br/>
+              <div className="word inline-block opacity-0 translate-y-[50px] text-gradient">INNOVATE.</div><br/>
               <div className="word inline-block opacity-0 translate-y-[50px]">LEAD.</div>
             </h1>
             
-            <p className="text-muted text-base md:text-lg leading-relaxed mb-10 max-w-lg font-light">
+            <p className="text-muted text-lg md:text-xl leading-relaxed mb-10 max-w-lg font-light">
               A community of passionate tech enthusiasts driving innovation, sharing knowledge, and building the future together.
             </p>
 
@@ -179,40 +179,38 @@ const Hero = () => {
           </div>
 
           {/* CENTER ZONE: Interactive Ecosystem */}
-          <div className="order-first lg:order-none flex justify-center items-center h-[350px] lg:h-[500px] relative z-10">
+          <div className="xl:col-span-4 order-1 xl:order-2 flex justify-center items-center h-[400px] xl:h-[600px] relative mt-10 xl:mt-0">
             
             {/* Outer Orbit Rings */}
-            <div className="absolute w-[280px] h-[280px] md:w-[400px] md:h-[400px] rounded-full border border-white/10 border-dashed animate-[spin_60s_linear_infinite]" />
-            <div className="absolute w-[180px] h-[180px] md:w-[260px] md:h-[260px] rounded-full border border-primary/20 border-dotted animate-[spin_40s_linear_infinite_reverse]" />
+            <div className="absolute w-[320px] h-[320px] md:w-[450px] md:h-[450px] xl:w-[450px] xl:h-[450px] rounded-full border border-white/10 border-dashed animate-[spin_60s_linear_infinite]" />
+            <div className="absolute w-[220px] h-[220px] md:w-[300px] md:h-[300px] xl:w-[300px] xl:h-[300px] rounded-full border border-primary/20 border-dotted animate-[spin_40s_linear_infinite_reverse]" />
 
             {/* Orbiting Nodes Wrapper */}
-            <div ref={orbitRef} className="absolute w-[280px] h-[280px] md:w-[400px] md:h-[400px]">
+            <div ref={orbitRef} className="absolute w-[320px] h-[320px] md:w-[450px] md:h-[450px] xl:w-[450px] xl:h-[450px]">
               {ORBIT_NODES.map((node, i) => {
-                const radius = window.innerWidth < 768 ? 140 : 200; // responsive radius
-                const rad = (node.angle * Math.PI) / 180;
-                const x = radius * Math.cos(rad);
-                const y = radius * Math.sin(rad);
-
                 return (
                   <div
                     key={i}
-                    className="orbit-node absolute top-1/2 left-1/2 flex flex-col items-center justify-center gap-2 group cursor-pointer"
-                    style={{
-                      transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`
-                    }}
+                    className="absolute top-1/2 left-1/2 w-0 h-0"
+                    style={{ transform: `rotate(${node.angle}deg)` }}
                   >
-                    <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#0B1020] border-2 border-primary/40 flex items-center justify-center shadow-[0_0_20px_rgba(37,99,235,0.3)] group-hover:border-secondary group-hover:shadow-[0_0_30px_rgba(56,189,248,0.6)] transition-all duration-300">
-                      <span className="text-white text-base md:text-lg font-mono">{node.icon}</span>
+                    <div 
+                      className="orbit-node flex flex-col items-center justify-center gap-2 group cursor-pointer absolute -top-[160px] md:-top-[225px] -left-6"
+                      style={{ transform: `rotate(-${node.angle}deg)` }}
+                    >
+                      <div className="w-12 h-12 rounded-full bg-[#0B1020] border-2 border-primary/40 flex items-center justify-center shadow-[0_0_20px_rgba(37,99,235,0.3)] group-hover:border-secondary group-hover:shadow-[0_0_30px_rgba(56,189,248,0.6)] transition-all duration-300">
+                        <span className="text-white text-lg font-mono">{node.icon}</span>
+                      </div>
+                      <span className="text-xs font-medium text-white/70 group-hover:text-white transition-colors absolute -bottom-6 whitespace-nowrap bg-background/80 px-2 py-0.5 rounded border border-white/5">
+                        {node.label}
+                      </span>
                     </div>
-                    <span className="text-[10px] md:text-xs font-medium text-white/70 group-hover:text-white transition-colors absolute -bottom-6 whitespace-nowrap bg-background/80 px-2 py-0.5 rounded border border-white/5">
-                      {node.label}
-                    </span>
                   </div>
                 );
               })}
             </div>
 
-            {/* Central Logo with 3D Mouse Follow and Rotation */}
+            {/* Central Logo with 3D Mouse Follow */}
             <motion.div 
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
@@ -221,33 +219,26 @@ const Hero = () => {
                 rotateY: springY,
                 transformStyle: 'preserve-3d'
               }}
-              className="relative z-10 perspective-1000 w-40 h-40 md:w-56 md:h-56 flex items-center justify-center cursor-pointer"
+              className="relative z-10 perspective-1000 w-48 h-48 md:w-64 md:h-64 flex items-center justify-center cursor-pointer"
             >
-              {/* Spinning diamond container */}
+              {/* Inner glowing container representing the diamond logo from mockup */}
               <motion.div 
-                animate={{ 
-                  boxShadow: ['0 0 40px rgba(37,99,235,0.4)', '0 0 80px rgba(56,189,248,0.6)', '0 0 40px rgba(37,99,235,0.4)'],
-                  rotate: 360 
-                }}
-                transition={{ 
-                  boxShadow: { duration: 4, repeat: Infinity, ease: "easeInOut" },
-                  rotate: { duration: 20, repeat: Infinity, ease: "linear" } 
-                }}
-                className="w-full h-full relative flex items-center justify-center rounded-2xl bg-primary/5 backdrop-blur-md border border-primary/30"
+                animate={{ boxShadow: ['0 0 40px rgba(37,99,235,0.4)', '0 0 80px rgba(56,189,248,0.6)', '0 0 40px rgba(37,99,235,0.4)'] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="w-full h-full relative flex items-center justify-center rounded-2xl bg-[#0a1128]/80 backdrop-blur-md border border-primary/30"
                 style={{ transform: 'translateZ(50px)' }}
               >
-                {/* Counter-rotate image so it stays upright while container spins, or let it spin together? The user said "acm ka logo rotate krwao", meaning the logo itself should spin. Let's let the image spin with the container. */}
                 <img 
                   src="/logo.png" 
                   alt="Shivalik College ACM Logo" 
-                  className="w-24 h-24 md:w-32 md:h-32 object-contain filter drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+                  className="w-32 h-32 md:w-40 md:h-40 object-contain filter drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]"
                 />
               </motion.div>
             </motion.div>
           </div>
 
           {/* RIGHT ZONE: Floating Event Cards */}
-          <div className="flex flex-col gap-6 w-full max-w-sm mx-auto lg:max-w-none lg:mx-0 z-20">
+          <div className="xl:col-span-4 order-3 flex flex-col gap-6 w-full max-w-sm mx-auto xl:max-w-none xl:mx-0 mt-12 xl:mt-0">
             {/* Card 1 */}
             <motion.div 
               animate={{ y: [-10, 10, -10] }}
