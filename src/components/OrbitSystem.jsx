@@ -155,40 +155,7 @@ const OrbitSystem = () => {
   }, []);
 
   return (
-    <section className="relative min-h-[1200px] py-32 flex flex-col justify-center items-center bg-[#020617] overflow-hidden font-sans">
-      
-      {/* --- BACKGROUND ENVIRONMENT --- */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        {/* Deep Tech Grid */}
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDMpIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0wLDYwIEw2MCwwIi8+PHBhdGggZD0iTTYwLDYwIEwwLDAiLz48L2c+PC9zdmc+')] opacity-50" />
-        
-        {/* Ambient Aurora Glows */}
-        <motion.div 
-          animate={{ scale: [1, 1.3, 1], rotate: [0, 90, 0] }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute top-0 left-0 w-[50vw] h-[50vw] bg-primary/10 rounded-full blur-[150px] mix-blend-screen" 
-        />
-        <motion.div 
-          animate={{ scale: [1, 1.2, 1], rotate: [0, -90, 0] }}
-          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-          className="absolute bottom-0 right-0 w-[60vw] h-[60vw] bg-[#8B5CF6]/10 rounded-full blur-[150px] mix-blend-screen" 
-        />
-        
-        {/* Floating Background Particles */}
-        {Array.from({ length: 40 }).map((_, i) => (
-          <div 
-            key={i}
-            className="bg-particle absolute bg-white rounded-full shadow-[0_0_8px_#fff]"
-            style={{
-              width: Math.random() > 0.8 ? '3px' : '1px',
-              height: Math.random() > 0.8 ? '3px' : '1px',
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              opacity: 0 // Anime.js handles this
-            }}
-          />
-        ))}
-      </div>
+    <section className="relative min-h-[1200px] py-32 flex flex-col justify-center items-center bg-transparent overflow-hidden font-sans">
 
       {/* --- HEADER --- */}
       <div className="container mx-auto px-6 relative z-10 text-center mb-24">

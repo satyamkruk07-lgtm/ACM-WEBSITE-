@@ -171,48 +171,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="relative min-h-screen bg-[#0B1020] overflow-hidden flex flex-col justify-center pt-24 pb-12">
-      {/* Modern 3D Tech Background (Aurora + Dot Matrix) */}
-      <div className="absolute inset-0 z-0 bg-[#020617] overflow-hidden">
-        {/* Animated Aurora Glows (Darkened by 40%) */}
-        <motion.div 
-          animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute -top-[20%] -left-[10%] w-[60vw] h-[60vw] bg-primary/10 rounded-full blur-[130px] mix-blend-screen pointer-events-none" 
-        />
-        <motion.div 
-          animate={{ scale: [1, 1.4, 1], rotate: [0, -90, 0] }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute top-[30%] -right-[10%] w-[50vw] h-[50vw] bg-[#8B5CF6]/10 rounded-full blur-[120px] mix-blend-screen pointer-events-none" 
-        />
-        <motion.div 
-          animate={{ y: [0, -50, 0], opacity: [0.15, 0.35, 0.15] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-[20%] left-[20%] w-[70vw] h-[40vw] bg-secondary/10 rounded-full blur-[140px] mix-blend-screen pointer-events-none" 
-        />
-        
-        {/* Modern Micro Dot Matrix Overlay (Premium Apple/Linear style) */}
-        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
-        
-        {/* Glowing Vignette Edge (Deepened) */}
-        <div className="absolute inset-0 shadow-[inset_0_0_300px_rgba(2,6,23,1)] pointer-events-none" />
-
-        {/* 3D Floating Tech Particles */}
-        {Array.from({ length: 30 }).map((_, i) => (
-          <div 
-            key={i}
-            className="particle absolute bg-white rounded-full pointer-events-none"
-            style={{
-              width: Math.random() > 0.8 ? '3px' : '1px',
-              height: Math.random() > 0.8 ? '3px' : '1px',
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              boxShadow: Math.random() > 0.8 ? '0 0 10px 2px rgba(56, 189, 248, 0.8)' : 'none',
-              opacity: Math.random() * 0.5 + 0.1
-            }}
-          />
-        ))}
-      </div>
+    <section className="relative min-h-screen bg-transparent overflow-hidden flex flex-col justify-center pt-24 pb-12">
 
       <div className="container mx-auto px-6 relative z-10 flex-grow flex flex-col justify-center">
         

@@ -4,10 +4,12 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import UpcomingEvents from './pages/UpcomingEvents';
 import PastEvents from './pages/PastEvents';
+import GlobalBackground from './components/GlobalBackground';
 
 function App() {
   return (
     <Router>
+      <GlobalBackground />
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
