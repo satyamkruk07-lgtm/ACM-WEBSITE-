@@ -15,7 +15,7 @@ const WallOfFame = () => {
   const items = [...PERFORMERS, ...PERFORMERS, ...PERFORMERS];
 
   return (
-    <section className="py-24 relative overflow-hidden bg-background border-y border-white/5">
+    <section className="py-24 relative overflow-hidden bg-transparent border-y border-white/5">
       <div className="absolute top-0 left-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10" />
       <div className="absolute top-0 right-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10" />
 

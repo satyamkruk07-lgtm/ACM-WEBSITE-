@@ -6,7 +6,7 @@ const ContactSection = () => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <section className="py-32 relative overflow-hidden bg-background">
+    <section className="py-32 relative overflow-hidden bg-transparent">
       {/* Background elements */}
       <div className="absolute top-1/4 -right-64 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] -z-10" />
       <div className="absolute bottom-1/4 -left-64 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-10" />

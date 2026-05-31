@@ -57,7 +57,7 @@ const BoardCard = ({ member, index }) => {
 
 const ExecutiveBoard = () => {
   return (
-    <section className="py-32 relative overflow-hidden bg-background">
+    <section className="py-32 relative overflow-hidden bg-transparent">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

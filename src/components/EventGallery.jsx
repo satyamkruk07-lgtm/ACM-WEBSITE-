@@ -48,7 +48,7 @@ const EventGallery = () => {
   const y3 = useTransform(scrollYProgress, [0, 1], [0, -50]);
 
   return (
-    <section ref={containerRef} className="py-32 relative overflow-hidden bg-background">
+    <section ref={containerRef} className="py-32 relative overflow-hidden bg-transparent">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

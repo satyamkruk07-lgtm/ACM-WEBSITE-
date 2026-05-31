@@ -143,7 +143,7 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer ref={containerRef} className="relative w-full overflow-hidden bg-[#050810] pt-32 pb-12 mt-20 border-t border-white/10">
+    <footer ref={containerRef} className="relative w-full overflow-hidden bg-transparent pt-32 pb-12 mt-20 border-t border-white/10">
       <canvas 
         ref={canvasRef} 
         className="absolute inset-0 z-0 pointer-events-auto"
