@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, Suspense } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
-import { useGLTF, OrbitControls, Float, Center, Environment } from '@react-three/drei';
+import { useGLTF, OrbitControls, Float, Center, Environment, useAnimations } from '@react-three/drei';
 import anime from 'animejs';
 import { FiArrowRight, FiArrowDown, FiCalendar, FiCode, FiUsers, FiBox, FiCheckCircle } from 'react-icons/fi';
 import { BsTrophy } from 'react-icons/bs';
@@ -17,8 +17,17 @@ const ORBIT_NODES = [
 ];
 
 function RobotModel() {
-  const { scene } = useGLTF('/robot.glb');
-  return <primitive object={scene} scale={25} />;
+  const { scene, animations } = useGLTF('/robot.glb');
+  const { actions } = useAnimations(animations, scene);
+  
+  useEffect(() => {
+    if (actions) {
+      const action = actions['Wave'] || actions['Idle'] || Object.values(actions)[0];
+      if (action) action.play();
+    }
+  }, [actions]);
+
+  return <primitive object={scene} scale={2.5} position={[0, -2, 0]} />;
 }
 
 const Hero = () => {
