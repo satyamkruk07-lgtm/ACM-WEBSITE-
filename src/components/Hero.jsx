@@ -23,26 +23,13 @@ function RobotModel() {
   const { actions } = useAnimations(animations, scene);
   
   useEffect(() => {
-    // Forcefully make the robot white by completely replacing its materials
-    scene.traverse((child) => {
-      if (child.isMesh) {
-        // Create a brand new material to completely discard any dark textures/maps from the GLB
-        child.material = new THREE.MeshStandardMaterial({
-          color: 0xffffff,
-          metalness: 0.2,
-          roughness: 0.2,
-          emissive: 0x222222
-        });
-      }
-    });
-
     if (actions) {
       const actionNames = Object.keys(actions);
       if (actionNames.length > 0) {
         actions[actionNames[0]].play();
       }
     }
-  }, [scene, actions]);
+  }, [actions, scene]);
 
   return <primitive object={scene} scale={35} position={[0, -2, 0]} />;
 }
