@@ -16,18 +16,33 @@ const ORBIT_NODES = [
   { icon: '📄', label: 'Content', angle: 300 },
 ];
 
+import * as THREE from 'three';
+
 function RobotModel() {
   const { scene, animations } = useGLTF('/robot.glb');
   const { actions } = useAnimations(animations, scene);
   
   useEffect(() => {
+    // Forcefully make the robot white
+    scene.traverse((child) => {
+      if (child.isMesh) {
+        // Set base color to pure white
+        child.material.color = new THREE.Color(0xffffff);
+        // Adjust material properties so it reflects light brightly
+        child.material.metalness = 0.2;
+        child.material.roughness = 0.2;
+        // Add a slight emissive glow so it can never be completely pitch black
+        child.material.emissive = new THREE.Color(0x222222);
+      }
+    });
+
     if (actions) {
       const actionNames = Object.keys(actions);
       if (actionNames.length > 0) {
         actions[actionNames[0]].play();
       }
     }
-  }, [actions]);
+  }, [scene, actions]);
 
   return <primitive object={scene} scale={25} />;
 }
