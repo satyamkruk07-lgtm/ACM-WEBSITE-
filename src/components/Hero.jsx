@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, Suspense } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
-import { useGLTF, OrbitControls, Float, Center } from '@react-three/drei';
+import { useGLTF, OrbitControls, Float, Center, Environment } from '@react-three/drei';
 import anime from 'animejs';
 import { FiArrowRight, FiArrowDown, FiCalendar, FiCode, FiUsers, FiBox, FiCheckCircle } from 'react-icons/fi';
 import { BsTrophy } from 'react-icons/bs';
@@ -18,7 +18,7 @@ const ORBIT_NODES = [
 
 function RobotModel() {
   const { scene } = useGLTF('/robot.glb');
-  return <primitive object={scene} scale={2} />;
+  return <primitive object={scene} scale={5.5} />;
 }
 
 const Hero = () => {
@@ -242,11 +242,12 @@ const Hero = () => {
               
               {/* 3D Robot Canvas */}
               <div className="w-full h-full absolute top-0 left-0 z-20 cursor-grab active:cursor-grabbing pointer-events-auto">
-                <Canvas camera={{ position: [0, 0, 5], fov: 50 }} shadows>
-                  <ambientLight intensity={1} />
-                  <directionalLight position={[5, 10, 5]} intensity={2} castShadow />
-                  <pointLight position={[-10, -10, -10]} color="#00D4FF" intensity={5} distance={50} />
-                  <spotLight position={[0, 10, 0]} angle={0.3} penumbra={1} intensity={5} color="#2563EB" />
+                <Canvas camera={{ position: [0, 0, 8], fov: 45 }} shadows>
+                  <ambientLight intensity={3} />
+                  <directionalLight position={[5, 10, 5]} intensity={4} castShadow />
+                  <pointLight position={[-10, -10, -10]} color="#00D4FF" intensity={8} distance={50} />
+                  <spotLight position={[0, 10, 0]} angle={0.5} penumbra={1} intensity={8} color="#2563EB" />
+                  <Environment preset="city" />
                   
                   <Suspense fallback={null}>
                     <Float speed={2} rotationIntensity={0.2} floatIntensity={1.5}>
