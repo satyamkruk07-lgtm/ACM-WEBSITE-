@@ -246,7 +246,7 @@ const OrbitSystem = () => {
           return (
             <div 
               key={`layer-${layer}`} 
-              className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 orbit-ring-${layer}`}
+              className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 orbit-ring-${layer} pointer-events-none`}
               style={{ width: radius * 2, height: radius * 2 }}
             >
               {layerDomains.map((domain, index) => {
@@ -264,7 +264,7 @@ const OrbitSystem = () => {
                   >
                     {/* The counter-rotate div prevents the icon and cards from spinning upside down */}
                     <div 
-                      className={`counter-rotate-${layer} domain-node-anchor relative`}
+                      className={`counter-rotate-${layer} domain-node-anchor relative pointer-events-auto`}
                       onMouseEnter={() => setHoveredDomain(domain.id)}
                       onMouseLeave={() => setHoveredDomain(null)}
                       onClick={() => setSelectedDomain(domain)}
