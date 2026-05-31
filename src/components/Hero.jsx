@@ -25,14 +25,14 @@ function RobotModel() {
   const [sequence, setSequence] = useState('walking');
   
   useEffect(() => {
-    // Walk in for 2 seconds, show logo for 5 seconds, then go normal
+    // Walk in for 3.5 seconds, show logo for 7.5 seconds, then go normal
     const walkTimer = setTimeout(() => {
       setSequence('logo');
       const logoTimer = setTimeout(() => {
         setSequence('normal');
-      }, 5000);
+      }, 7500);
       return () => clearTimeout(logoTimer);
-    }, 2000);
+    }, 3500);
     return () => clearTimeout(walkTimer);
   }, []);
 
@@ -40,31 +40,33 @@ function RobotModel() {
     if (!groupRef.current) return;
     
     if (sequence === 'walking') {
-      // Slide in from right (x=10)
-      groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, 0, 0.05);
+      // Slide in smoothly over ~3.5 seconds
+      groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, 0, 0.025);
       // Bob up and down simulating a futuristic walk/hover
-      groupRef.current.position.y = -2.5 + Math.abs(Math.sin(state.clock.elapsedTime * 10)) * 0.3;
+      groupRef.current.position.y = -3.2 + Math.abs(Math.sin(state.clock.elapsedTime * 8)) * 0.3;
       // Slight rotation wobble
-      groupRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 10) * 0.1;
+      groupRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 8) * 0.1;
     } else {
       // Settle into center and normal orientation
       groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, 0, 0.1);
       groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, 0, 0.1);
       
       // Gentle floating idle animation
-      groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, -2.5 + Math.sin(state.clock.elapsedTime * 2) * 0.1, 0.1);
+      groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, -3.2 + Math.sin(state.clock.elapsedTime * 2) * 0.1, 0.1);
     }
   });
 
   return (
-    <group ref={groupRef} position={[10, -2.5, 0]}>
+    <group ref={groupRef} position={[10, -3.2, 0]}>
       <primitive object={scene} scale={1.0} />
       
       {/* Holographic Face Screen Override */}
       {sequence === 'logo' && (
         <Html position={[0, 1.8, 1.0]} transform center>
-          <div className="bg-[#0B1020]/90 backdrop-blur-md border border-[#00D4FF] rounded-xl px-4 py-2 shadow-[0_0_30px_rgba(0,212,255,0.8)] flex flex-col items-center justify-center pointer-events-none">
-            <span className="text-[#00D4FF] font-black text-3xl tracking-widest font-heading drop-shadow-[0_0_10px_#00D4FF]">ACM</span>
+          <div className="bg-[#0B1020]/90 backdrop-blur-md border border-[#00D4FF] rounded-xl px-4 py-3 shadow-[0_0_30px_rgba(0,212,255,0.8)] flex flex-col items-center justify-center pointer-events-none w-48 text-center">
+            <span className="text-[#00D4FF] font-black text-xl tracking-wide font-heading drop-shadow-[0_0_10px_#00D4FF] leading-tight">
+              ACM STUDENT<br/>CHAPTER<br/>SHIVALIK
+            </span>
           </div>
         </Html>
       )}
