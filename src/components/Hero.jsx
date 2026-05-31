@@ -256,11 +256,11 @@ const Hero = () => {
               {/* 3D Robot Canvas */}
               <div className="w-full h-full absolute top-0 left-0 z-20 cursor-grab active:cursor-grabbing pointer-events-auto">
                 <Canvas camera={{ position: [0, 0, 15], fov: 45 }} shadows>
-                  <ambientLight intensity={5} />
-                  <directionalLight position={[0, 0, 10]} intensity={8} color="#ffffff" />
-                  <pointLight position={[-10, -10, 10]} color="#ffffff" intensity={8} distance={100} />
-                  <spotLight position={[0, 20, 10]} angle={0.8} penumbra={1} intensity={10} color="#ffffff" />
-                  <Environment preset="studio" />
+                  <ambientLight intensity={3.5} />
+                  <directionalLight position={[0, 0, 10]} intensity={6.5} color="#ffffff" />
+                  <pointLight position={[-10, -10, 10]} color="#ffffff" intensity={6.5} distance={100} />
+                  <spotLight position={[0, 20, 10]} angle={0.8} penumbra={1} intensity={8} color="#ffffff" />
+                  <Environment preset="city" />
                   
                   <Suspense fallback={null}>
                     <Float speed={2} rotationIntensity={0.2} floatIntensity={1.5}>
