@@ -114,14 +114,26 @@ const Hero = () => {
     <section className="relative min-h-screen bg-[#0B1020] overflow-hidden flex flex-col justify-center pt-24 pb-12">
       {/* Dynamic Background */}
       <div className="absolute inset-0 z-0">
+        {/* Blue and purple energy waves */}
         <div className="absolute top-[20%] left-[10%] w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px]" />
         <div className="absolute bottom-[10%] right-[10%] w-[600px] h-[600px] bg-[#8B5CF6]/10 rounded-full blur-[150px]" />
         
+        {/* Neural Network SVG Lines */}
+        <svg className="absolute inset-0 w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+          <pattern id="networkGrid" width="100" height="100" patternUnits="userSpaceOnUse">
+            <path d="M 100 0 L 0 100 M 0 0 L 100 100" fill="none" stroke="#38BDF8" strokeWidth="0.5" strokeOpacity="0.5" />
+            <circle cx="50" cy="50" r="2" fill="#2563EB" />
+            <circle cx="100" cy="0" r="1.5" fill="#8B5CF6" />
+            <circle cx="0" cy="100" r="1.5" fill="#8B5CF6" />
+          </pattern>
+          <rect width="100%" height="100%" fill="url(#networkGrid)" />
+        </svg>
+
         {/* Particles */}
-        {Array.from({ length: 30 }).map((_, i) => (
+        {Array.from({ length: 40 }).map((_, i) => (
           <div 
             key={i}
-            className="particle absolute w-1 h-1 bg-white rounded-full"
+            className="particle absolute w-1 h-1 bg-white rounded-full shadow-[0_0_10px_#fff]"
             style={{
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
@@ -142,14 +154,22 @@ const Hero = () => {
               Welcome to ACM
             </span>
             
-            <h1 
-              ref={headlineRef}
+            <motion.h1 
+              initial="hidden"
+              animate="visible"
+              variants={{
+                hidden: { opacity: 0 },
+                visible: {
+                  opacity: 1,
+                  transition: { staggerChildren: 0.3, delayChildren: 0.5 }
+                }
+              }}
               className="text-5xl md:text-7xl lg:text-6xl xl:text-7xl font-heading font-black leading-[1.1] mb-6 pb-4"
             >
-              <div className="word inline-block opacity-0 translate-y-[50px]">BUILD.</div><br/>
-              <div className="word inline-block opacity-0 translate-y-[50px] text-primary">INNOVATE.</div><br/>
-              <div className="word inline-block opacity-0 translate-y-[50px]">LEAD.</div>
-            </h1>
+              <motion.div variants={{ hidden: { opacity: 0, y: 50 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } } }} className="inline-block">BUILD.</motion.div><br/>
+              <motion.div variants={{ hidden: { opacity: 0, y: 50 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } } }} className="inline-block text-primary">INNOVATE.</motion.div><br/>
+              <motion.div variants={{ hidden: { opacity: 0, y: 50 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } } }} className="inline-block">LEAD.</motion.div>
+            </motion.h1>
             
             <p className="text-muted text-lg md:text-xl leading-relaxed mb-10 max-w-lg font-light">
               A community of passionate tech enthusiasts driving innovation, sharing knowledge, and building the future together.
