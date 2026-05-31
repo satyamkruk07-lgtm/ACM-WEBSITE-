@@ -256,10 +256,10 @@ const Hero = () => {
               {/* 3D Robot Canvas */}
               <div className="w-full h-full absolute top-0 left-0 z-20 cursor-grab active:cursor-grabbing pointer-events-auto">
                 <Canvas camera={{ position: [0, 0, 15], fov: 45 }} shadows>
-                  <ambientLight intensity={3.5} />
-                  <directionalLight position={[0, 0, 10]} intensity={6.5} color="#ffffff" />
-                  <pointLight position={[-10, -10, 10]} color="#ffffff" intensity={6.5} distance={100} />
-                  <spotLight position={[0, 20, 10]} angle={0.8} penumbra={1} intensity={8} color="#ffffff" />
+                  <ambientLight intensity={2.5} />
+                  <directionalLight position={[0, 0, 10]} intensity={4.5} color="#ffffff" />
+                  <pointLight position={[-10, -10, 10]} color="#ffffff" intensity={4.5} distance={100} />
+                  <spotLight position={[0, 20, 10]} angle={0.8} penumbra={1} intensity={5.5} color="#ffffff" />
                   <Environment preset="city" />
                   
                   <Suspense fallback={null}>
@@ -274,8 +274,6 @@ const Hero = () => {
                   <OrbitControls 
                     enableZoom={false} 
                     enablePan={false}
-                    autoRotate 
-                    autoRotateSpeed={2.0}
                     minPolarAngle={Math.PI / 2.5}
                     maxPolarAngle={Math.PI / 2}
                   />
