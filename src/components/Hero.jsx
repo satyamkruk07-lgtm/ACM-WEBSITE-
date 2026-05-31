@@ -210,24 +210,47 @@ const Hero = () => {
               })}
             </div>
 
-            {/* Central Robot with 3D Mouse Follow */}
-            <motion.div 
-              onMouseMove={handleMouseMove}
-              onMouseLeave={handleMouseLeave}
-              style={{
-                rotateX: springX,
-                rotateY: springY,
-                transformStyle: 'preserve-3d'
-              }}
-              className="relative z-10 perspective-1000 w-[280px] h-[280px] md:w-[400px] md:h-[400px] flex items-center justify-center cursor-pointer"
-            >
-              <motion.img 
-                src="/robot_hero.png" 
-                alt="ACM Robot Mascot" 
-                className="w-full h-full object-contain filter drop-shadow-[0_0_30px_rgba(37,99,235,0.5)]"
-                style={{ transform: 'translateZ(50px)' }}
-              />
-            </motion.div>
+            {/* Central Robot with Platform */}
+            <div className="relative z-10 perspective-1000 w-[280px] h-[350px] md:w-[400px] md:h-[500px] flex flex-col items-center justify-end mt-10 md:mt-0">
+              
+              {/* Floating Robot */}
+              <motion.div 
+                onMouseMove={handleMouseMove}
+                onMouseLeave={handleMouseLeave}
+                animate={{ y: [-15, 15, -15] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                style={{
+                  rotateX: springX,
+                  rotateY: springY,
+                  transformStyle: 'preserve-3d',
+                  zIndex: 20
+                }}
+                className="w-full h-full absolute top-0 left-0 flex items-center justify-center cursor-pointer"
+              >
+                <motion.img 
+                  src="/robot_hero.png" 
+                  alt="ACM Robot Mascot" 
+                  className="w-[90%] h-[90%] object-contain filter drop-shadow-[0_0_30px_rgba(37,99,235,0.6)]"
+                  style={{ transform: 'translateZ(50px)' }}
+                />
+              </motion.div>
+
+              {/* Holographic Platform */}
+              <div className="relative w-[250px] md:w-[350px] h-[60px] md:h-[80px] perspective-1000 mb-4 z-10">
+                <div className="absolute inset-0 bg-primary/20 rounded-[100%] blur-[20px] animate-pulse" />
+                
+                {/* Rotating Energy Circles */}
+                <div className="absolute inset-0 border-2 border-primary/50 rounded-[100%] animate-[spin_10s_linear_infinite]" style={{ transform: 'rotateX(75deg)' }} />
+                <div className="absolute inset-2 border border-[#00D4FF]/80 border-dashed rounded-[100%] animate-[spin_15s_linear_infinite_reverse]" style={{ transform: 'rotateX(75deg)' }} />
+                <div className="absolute inset-4 border-4 border-primary/30 rounded-[100%] animate-[spin_20s_linear_infinite]" style={{ transform: 'rotateX(75deg)' }} />
+                
+                {/* Central Core */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100px] md:w-[150px] h-[30px] md:h-[40px] bg-[#00D4FF]/40 rounded-[100%] shadow-[0_0_40px_rgba(0,212,255,0.8)]" style={{ transform: 'rotateX(75deg)' }} />
+                
+                {/* Holographic Projection Beam (Upward gradient) */}
+                <div className="absolute bottom-1/2 left-[10%] w-[80%] h-[200px] bg-gradient-to-t from-[#00D4FF]/30 to-transparent blur-[5px]" style={{ transform: 'rotateX(75deg) translateZ(1px)', clipPath: 'polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%)' }} />
+              </div>
+            </div>
           </div>
 
           {/* RIGHT ZONE: Floating Event Cards */}
