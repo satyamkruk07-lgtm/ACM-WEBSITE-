@@ -1,154 +1,153 @@
-import React, { useMemo, useRef, useEffect } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Stars, Sparkles, Grid, Float } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useEffect, useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
-// --- 3D Neural Network Component ---
-const NeuralNetwork = () => {
-  const groupRef = useRef();
+const GlobalBackground = () => {
+  const canvasRef = useRef(null);
 
-  // Generate 3D nodes and their connection lines statically for extremely high performance
-  const { nodes, lineGeometry } = useMemo(() => {
-    const nodeCount = 120; // High density network
-    const radius = 12; // Spread volume
-    const tempNodes = [];
-    
-    // Generate nodes in a rough spherical volume
-    for (let i = 0; i < nodeCount; i++) {
-      const x = (Math.random() - 0.5) * radius * 2;
-      const y = (Math.random() - 0.5) * radius * 2;
-      const z = (Math.random() - 0.5) * radius * 2;
-      
-      if (Math.sqrt(x*x + y*y + z*z) < radius) {
-        tempNodes.push(new THREE.Vector3(x, y, z));
-      }
-    }
+  // High-performance Framer Motion tracking for the spotlight
+  const mouseX = useMotionValue(typeof window !== 'undefined' ? window.innerWidth / 2 : 0);
+  const mouseY = useMotionValue(typeof window !== 'undefined' ? window.innerHeight / 2 : 0);
 
-    // Generate physical 3D connection lines between nearby nodes
-    const linePoints = [];
-    for (let i = 0; i < tempNodes.length; i++) {
-      for (let j = i + 1; j < tempNodes.length; j++) {
-        const dist = tempNodes[i].distanceTo(tempNodes[j]);
-        if (dist < 3.5) { // Connection threshold
-          linePoints.push(tempNodes[i], tempNodes[j]);
-        }
-      }
-    }
-    
-    // Combine all lines into a single BufferGeometry (1 draw call = max performance)
-    const geo = new THREE.BufferGeometry().setFromPoints(linePoints);
-    return { nodes: tempNodes, lineGeometry: geo };
-  }, []);
+  // Smooth springs for Parallax Orbs and Spotlight
+  const smoothX = useSpring(mouseX, { stiffness: 40, damping: 20 });
+  const smoothY = useSpring(mouseY, { stiffness: 40, damping: 20 });
 
-  // Slowly rotate the entire network in 3D space
-  useFrame((state) => {
-    if (!groupRef.current) return;
-    const time = state.clock.getElapsedTime();
-    groupRef.current.rotation.y = time * 0.05;
-    groupRef.current.rotation.z = time * 0.02;
-  });
+  // Extremely subtle parallax translations for the massive orbs
+  const parallaxX1 = useTransform(smoothX, [0, typeof window !== 'undefined' ? window.innerWidth : 1000], [-30, 30]);
+  const parallaxY1 = useTransform(smoothY, [0, typeof window !== 'undefined' ? window.innerHeight : 1000], [-30, 30]);
+  
+  const parallaxX2 = useTransform(smoothX, [0, typeof window !== 'undefined' ? window.innerWidth : 1000], [40, -40]);
+  const parallaxY2 = useTransform(smoothY, [0, typeof window !== 'undefined' ? window.innerHeight : 1000], [40, -40]);
 
-  return (
-    <group ref={groupRef}>
-      {/* Connecting Traces */}
-      <lineSegments geometry={lineGeometry}>
-        <lineBasicMaterial color="#38BDF8" transparent opacity={0.2} />
-      </lineSegments>
-
-      {/* Network Nodes */}
-      {nodes.map((pos, i) => (
-        <mesh key={i} position={pos}>
-          <sphereGeometry args={[0.06, 8, 8]} />
-          <meshStandardMaterial color="#8B5CF6" emissive="#38BDF8" emissiveIntensity={0.8} />
-        </mesh>
-      ))}
-    </group>
-  );
-};
-
-// --- Dynamic Mouse Lighting ---
-const MouseLight = () => {
-  const lightRef = useRef();
-  const { viewport } = useThree();
-  const mouse = useRef(new THREE.Vector2());
-
-  // Listen globally to the window so pointer-events-none on the wrapper doesn't break tracking
   useEffect(() => {
     const handleMouseMove = (e) => {
-      mouse.current.x = (e.clientX / window.innerWidth) * 2 - 1;
-      mouse.current.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
     };
+
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, [mouseX, mouseY]);
+
+  // CANVAS: Floating Micro Particles (Apple/Vercel style organic dust)
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    
+    let animationId;
+    let particles = [];
+    
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initParticles();
+    };
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.1; // Extremely slow horizontal drift
+        this.vy = -(Math.random() * 0.15 + 0.05); // Slow upward drift
+        this.radius = Math.random() * 1.2 + 0.3; // Tiny size (1-2px)
+        this.baseAlpha = Math.random() * 0.3 + 0.1; // Very subtle transparency
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        // Wrap around smoothly if they float off screen
+        if (this.x < 0) this.x = canvas.width;
+        if (this.x > canvas.width) this.x = 0;
+        if (this.y < 0) this.y = canvas.height;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.baseAlpha})`;
+        ctx.fill();
+      }
+    }
+
+    const initParticles = () => {
+      particles = [];
+      const numParticles = window.innerWidth < 768 ? 20 : 50; // Very sparse, elegant density
+      for (let i = 0; i < numParticles; i++) particles.push(new Particle());
+    };
+
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      animationId = requestAnimationFrame(animate);
+    };
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+
+    return () => {
+      window.removeEventListener('resize', resize);
+      cancelAnimationFrame(animationId);
+    };
   }, []);
-  
-  // Smoothly lerp the physical 3D light towards the mouse cursor
-  useFrame(() => {
-    if (!lightRef.current) return;
-    const x = (mouse.current.x * viewport.width) / 2;
-    const y = (mouse.current.y * viewport.height) / 2;
-    lightRef.current.position.lerp(new THREE.Vector3(x, y, 2), 0.05);
-  });
 
-  return <pointLight ref={lightRef} distance={25} intensity={20} color="#EC4899" />;
-};
-
-// --- Ambient Aurora Spheres ---
-const AuroraLights = () => {
   return (
-    <>
-      <ambientLight intensity={0.1} />
+    <div className="fixed inset-0 z-0 overflow-hidden bg-[#050505] pointer-events-none">
       
-      {/* Massive floating glowing aura (Blue) */}
-      <Float speed={1} rotationIntensity={0.5} floatIntensity={2}>
-        <pointLight position={[-10, 10, -5]} intensity={30} distance={40} color="#2563EB" />
-      </Float>
-      
-      {/* Massive floating glowing aura (Purple) */}
-      <Float speed={1.5} rotationIntensity={0.5} floatIntensity={3}>
-        <pointLight position={[10, -5, -5]} intensity={30} distance={40} color="#8B5CF6" />
-      </Float>
-    </>
-  );
-};
-
-// --- Main Engine ---
-const GlobalBackground = () => {
-  return (
-    <div className="fixed inset-0 z-0 overflow-hidden bg-[#020617] pointer-events-none">
-      <Canvas 
-        camera={{ position: [0, 0, 15], fov: 60 }}
-        dpr={[1, 2]} // High DPI support
-        gl={{ alpha: false, antialias: true }} 
-      >
-        <color attach="background" args={['#020617']} />
+      {/* LAYER 1: Ambient Volumetric Orbs (Deep Background) */}
+      <div className="absolute inset-0 z-0 opacity-80 mix-blend-screen">
         
-        <AuroraLights />
-        <MouseLight />
-
-        {/* Deep Space Background */}
-        <Stars radius={50} depth={50} count={4000} factor={4} saturation={1} fade speed={1} />
-        
-        {/* Floating atmospheric dust */}
-        <Sparkles count={300} scale={30} size={3} speed={0.4} opacity={0.3} color="#38BDF8" />
-        
-        {/* Cyberpunk Circuit Grid Floor (Tilted to horizon) */}
-        <Grid 
-          position={[0, -10, 0]} 
-          args={[100, 100]} 
-          cellSize={1.5} 
-          cellThickness={1} 
-          cellColor="#2563EB" 
-          sectionSize={6} 
-          sectionThickness={1.5} 
-          sectionColor="#8B5CF6" 
-          fadeDistance={40} 
-          fadeStrength={2} 
+        {/* Deep Blue Orb */}
+        <motion.div 
+          style={{ x: parallaxX1, y: parallaxY1 }}
+          animate={{ scale: [1, 1.1, 1], opacity: [0.6, 0.8, 0.6] }}
+          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-[10%] -left-[10%] w-[60vw] h-[60vw] bg-[#2563EB]/20 rounded-full blur-[150px]" 
         />
         
-        <NeuralNetwork />
+        {/* Royal Purple Orb */}
+        <motion.div 
+          style={{ x: parallaxX2, y: parallaxY2 }}
+          animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.7, 0.5] }}
+          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute top-[20%] -right-[10%] w-[50vw] h-[50vw] bg-[#8B5CF6]/20 rounded-full blur-[150px]" 
+        />
         
-      </Canvas>
+        {/* Cyan Accent Orb */}
+        <motion.div 
+          style={{ x: parallaxX1, y: parallaxY2 }}
+          animate={{ scale: [1, 1.15, 1], opacity: [0.4, 0.6, 0.4] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          className="absolute -bottom-[20%] left-[20%] w-[70vw] h-[40vw] bg-[#38BDF8]/15 rounded-full blur-[150px]" 
+        />
+      </div>
+
+      {/* LAYER 2: Micro Particles Canvas */}
+      <div className="absolute inset-0 z-10 opacity-70">
+        <canvas ref={canvasRef} className="w-full h-full" />
+      </div>
+
+      {/* LAYER 3: Dynamic Mouse Spotlight */}
+      {/* Uses Framer Motion's template strings to smoothly track mouse coordinates for a radial gradient */}
+      <motion.div
+        className="absolute inset-0 z-20 pointer-events-none"
+        style={{
+          background: useTransform(
+            [smoothX, smoothY],
+            ([x, y]) => `radial-gradient(1000px circle at ${x}px ${y}px, rgba(255,255,255,0.04), transparent 40%)`
+          )
+        }}
+      />
+      
+      {/* OVERLAY: Premium Noise Texture (Vercel Style) to prevent banding and add texture */}
+      <div className="absolute inset-0 z-30 opacity-[0.02] pointer-events-none mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMSIgbnVtT2N0YXZlcz0iMiIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNuKSIvPjwvc3ZnPg==')]" />
+      
     </div>
   );
 };
