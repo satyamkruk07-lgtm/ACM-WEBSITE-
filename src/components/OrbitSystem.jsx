@@ -207,8 +207,13 @@ const OrbitSystem = () => {
           </div>
         </div>
 
-        {/* 5 FLOATING DOMAIN CARDS */}
-        {DOMAINS.map((domain, index) => {
+        {/* 5 FLOATING DOMAIN CARDS (ORBITING) */}
+        <motion.div 
+          className="absolute inset-0 z-30"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+        >
+          {DOMAINS.map((domain, index) => {
           // Calculate circular positions mathematically
           const radius = typeof window !== 'undefined' && window.innerWidth < 768 ? 150 : 350; // Responsive radius
           const radian = (domain.angle * Math.PI) / 180;
@@ -220,27 +225,32 @@ const OrbitSystem = () => {
           return (
             <div
               key={`wrapper-${domain.id}`}
-              className="absolute top-1/2 left-1/2 z-30"
+              className="absolute top-1/2 left-1/2"
               style={{
                 transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`
               }}
             >
+              {/* Counter-rotation to keep cards upright */}
               <motion.div
-                id={`domain-${domain.id}`}
-                initial={{ y: 0 }}
-              animate={{ 
-                y: isHovered ? -10 : [0, -15, 0], // Bobbing effect when not hovered
-                scale: isHovered ? 1.05 : (isAnyHovered ? 0.95 : 1),
-                opacity: isAnyHovered && !isHovered ? 0.4 : 1
-              }}
-              transition={{ 
-                y: { duration: 4 + index, repeat: Infinity, ease: "easeInOut" },
-                scale: { type: "spring", stiffness: 300, damping: 20 },
-                opacity: { duration: 0.3 }
-              }}
-              onMouseEnter={() => setHoveredDomain(domain.id)}
-              onMouseLeave={() => setHoveredDomain(null)}
-            >
+                animate={{ rotate: -360 }}
+                transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+              >
+                <motion.div
+                  id={`domain-${domain.id}`}
+                  initial={{ y: 0 }}
+                  animate={{ 
+                    y: isHovered ? -10 : [0, -15, 0], // Bobbing effect when not hovered
+                    scale: isHovered ? 1.05 : (isAnyHovered ? 0.95 : 1),
+                    opacity: isAnyHovered && !isHovered ? 0.4 : 1
+                  }}
+                  transition={{ 
+                    y: { duration: 4 + index, repeat: Infinity, ease: "easeInOut" },
+                    scale: { type: "spring", stiffness: 300, damping: 20 },
+                    opacity: { duration: 0.3 }
+                  }}
+                  onMouseEnter={() => setHoveredDomain(domain.id)}
+                  onMouseLeave={() => setHoveredDomain(null)}
+                >
               {/* Glassmorphism Card */}
               <div 
                 className="relative flex flex-col p-5 w-[260px] rounded-2xl bg-[#0B1020]/60 backdrop-blur-xl border border-white/10 cursor-pointer overflow-hidden transition-all duration-300"
@@ -283,13 +293,15 @@ const OrbitSystem = () => {
                       </div>
                     </motion.div>
                   )}
-                </AnimatePresence>
+                  </AnimatePresence>
 
-              </div>
+                </div>
+              </motion.div>
             </motion.div>
           </div>
         );
         })}
+        </motion.div>
       </div>
     </section>
   );
