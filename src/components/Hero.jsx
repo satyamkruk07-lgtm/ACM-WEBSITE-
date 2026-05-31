@@ -174,28 +174,28 @@ const Hero = () => {
     <section className="relative min-h-screen bg-[#0B1020] overflow-hidden flex flex-col justify-center pt-24 pb-12">
       {/* Modern 3D Tech Background (Aurora + Dot Matrix) */}
       <div className="absolute inset-0 z-0 bg-[#020617] overflow-hidden">
-        {/* Animated Aurora Glows */}
+        {/* Animated Aurora Glows (Darkened by 40%) */}
         <motion.div 
           animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute -top-[20%] -left-[10%] w-[60vw] h-[60vw] bg-primary/20 rounded-full blur-[130px] mix-blend-screen pointer-events-none" 
+          className="absolute -top-[20%] -left-[10%] w-[60vw] h-[60vw] bg-primary/10 rounded-full blur-[130px] mix-blend-screen pointer-events-none" 
         />
         <motion.div 
           animate={{ scale: [1, 1.4, 1], rotate: [0, -90, 0] }}
           transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute top-[30%] -right-[10%] w-[50vw] h-[50vw] bg-[#8B5CF6]/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none" 
+          className="absolute top-[30%] -right-[10%] w-[50vw] h-[50vw] bg-[#8B5CF6]/10 rounded-full blur-[120px] mix-blend-screen pointer-events-none" 
         />
         <motion.div 
-          animate={{ y: [0, -50, 0], opacity: [0.4, 0.7, 0.4] }}
+          animate={{ y: [0, -50, 0], opacity: [0.15, 0.35, 0.15] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-[20%] left-[20%] w-[70vw] h-[40vw] bg-secondary/15 rounded-full blur-[140px] mix-blend-screen pointer-events-none" 
+          className="absolute -bottom-[20%] left-[20%] w-[70vw] h-[40vw] bg-secondary/10 rounded-full blur-[140px] mix-blend-screen pointer-events-none" 
         />
         
         {/* Modern Micro Dot Matrix Overlay (Premium Apple/Linear style) */}
-        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
+        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
         
-        {/* Glowing Vignette Edge */}
-        <div className="absolute inset-0 shadow-[inset_0_0_150px_rgba(2,6,23,1)] pointer-events-none" />
+        {/* Glowing Vignette Edge (Deepened) */}
+        <div className="absolute inset-0 shadow-[inset_0_0_300px_rgba(2,6,23,1)] pointer-events-none" />
 
         {/* 3D Floating Tech Particles */}
         {Array.from({ length: 30 }).map((_, i) => (
