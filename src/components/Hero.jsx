@@ -172,31 +172,42 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen bg-[#0B1020] overflow-hidden flex flex-col justify-center pt-24 pb-12">
-      {/* Dynamic Background */}
-      <div className="absolute inset-0 z-0">
-        {/* Blue and purple energy waves */}
-        <div className="absolute top-[20%] left-[10%] w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[10%] right-[10%] w-[600px] h-[600px] bg-[#8B5CF6]/10 rounded-full blur-[150px]" />
+      {/* Modern 3D Tech Background (Aurora + Dot Matrix) */}
+      <div className="absolute inset-0 z-0 bg-[#020617] overflow-hidden">
+        {/* Animated Aurora Glows */}
+        <motion.div 
+          animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          className="absolute -top-[20%] -left-[10%] w-[60vw] h-[60vw] bg-primary/20 rounded-full blur-[130px] mix-blend-screen pointer-events-none" 
+        />
+        <motion.div 
+          animate={{ scale: [1, 1.4, 1], rotate: [0, -90, 0] }}
+          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+          className="absolute top-[30%] -right-[10%] w-[50vw] h-[50vw] bg-[#8B5CF6]/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none" 
+        />
+        <motion.div 
+          animate={{ y: [0, -50, 0], opacity: [0.4, 0.7, 0.4] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -bottom-[20%] left-[20%] w-[70vw] h-[40vw] bg-secondary/15 rounded-full blur-[140px] mix-blend-screen pointer-events-none" 
+        />
         
-        {/* Neural Network SVG Lines */}
-        <svg className="absolute inset-0 w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-          <pattern id="networkGrid" width="100" height="100" patternUnits="userSpaceOnUse">
-            <path d="M 100 0 L 0 100 M 0 0 L 100 100" fill="none" stroke="#38BDF8" strokeWidth="0.5" strokeOpacity="0.5" />
-            <circle cx="50" cy="50" r="2" fill="#2563EB" />
-            <circle cx="100" cy="0" r="1.5" fill="#8B5CF6" />
-            <circle cx="0" cy="100" r="1.5" fill="#8B5CF6" />
-          </pattern>
-          <rect width="100%" height="100%" fill="url(#networkGrid)" />
-        </svg>
+        {/* Modern Micro Dot Matrix Overlay (Premium Apple/Linear style) */}
+        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
+        
+        {/* Glowing Vignette Edge */}
+        <div className="absolute inset-0 shadow-[inset_0_0_150px_rgba(2,6,23,1)] pointer-events-none" />
 
-        {/* Particles */}
-        {Array.from({ length: 40 }).map((_, i) => (
+        {/* 3D Floating Tech Particles */}
+        {Array.from({ length: 30 }).map((_, i) => (
           <div 
             key={i}
-            className="particle absolute w-1 h-1 bg-white rounded-full shadow-[0_0_10px_#fff]"
+            className="particle absolute bg-white rounded-full pointer-events-none"
             style={{
+              width: Math.random() > 0.8 ? '3px' : '1px',
+              height: Math.random() > 0.8 ? '3px' : '1px',
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
+              boxShadow: Math.random() > 0.8 ? '0 0 10px 2px rgba(56, 189, 248, 0.8)' : 'none',
               opacity: Math.random() * 0.5 + 0.1
             }}
           />
