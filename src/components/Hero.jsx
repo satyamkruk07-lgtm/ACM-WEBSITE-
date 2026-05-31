@@ -1,5 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, Suspense } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { Canvas } from '@react-three/fiber';
+import { useGLTF, OrbitControls, Float, Center } from '@react-three/drei';
 import anime from 'animejs';
 import { FiArrowRight, FiArrowDown, FiCalendar, FiCode, FiUsers, FiBox, FiCheckCircle } from 'react-icons/fi';
 import { BsTrophy } from 'react-icons/bs';
@@ -13,6 +15,11 @@ const ORBIT_NODES = [
   { icon: '🚀', label: 'Innovation', angle: 240 },
   { icon: '📄', label: 'Content', angle: 300 },
 ];
+
+function RobotModel() {
+  const { scene } = useGLTF('/robot.glb');
+  return <primitive object={scene} scale={2} />;
+}
 
 const Hero = () => {
   const headlineRef = useRef(null);
@@ -233,30 +240,32 @@ const Hero = () => {
             {/* Central Robot with Platform */}
             <div className="relative z-10 perspective-1000 w-[280px] h-[350px] md:w-[350px] md:h-[450px] flex flex-col items-center justify-end mt-10 md:mt-0 pointer-events-none">
               
-              {/* Floating Robot */}
-              <motion.div 
-                animate={{ y: [-15, 15, -15] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                style={{
-                  rotateX: springX,
-                  rotateY: springY,
-                  transformStyle: 'preserve-3d',
-                  zIndex: 20
-                }}
-                className="w-full h-full absolute top-0 left-0 flex items-center justify-center pointer-events-none"
-              >
-                <motion.img 
-                  src="/robot_hero.png" 
-                  alt="ACM Robot Mascot" 
-                  className="w-[120%] h-[120%] object-contain filter drop-shadow-[0_0_40px_rgba(37,99,235,0.8)]"
-                  style={{ 
-                    transform: 'translateZ(50px)',
-                    mixBlendMode: 'screen',
-                    WebkitMaskImage: 'radial-gradient(circle at center, black 50%, transparent 80%)',
-                    maskImage: 'radial-gradient(circle at center, black 50%, transparent 80%)'
-                  }}
-                />
-              </motion.div>
+              {/* 3D Robot Canvas */}
+              <div className="w-full h-full absolute top-0 left-0 z-20 cursor-grab active:cursor-grabbing pointer-events-auto">
+                <Canvas camera={{ position: [0, 0, 5], fov: 50 }} shadows>
+                  <ambientLight intensity={1} />
+                  <directionalLight position={[5, 10, 5]} intensity={2} castShadow />
+                  <pointLight position={[-10, -10, -10]} color="#00D4FF" intensity={5} distance={50} />
+                  <spotLight position={[0, 10, 0]} angle={0.3} penumbra={1} intensity={5} color="#2563EB" />
+                  
+                  <Suspense fallback={null}>
+                    <Float speed={2} rotationIntensity={0.2} floatIntensity={1.5}>
+                      <Center>
+                        <RobotModel />
+                      </Center>
+                    </Float>
+                  </Suspense>
+
+                  <OrbitControls 
+                    enableZoom={false} 
+                    enablePan={false}
+                    autoRotate 
+                    autoRotateSpeed={2.0}
+                    minPolarAngle={Math.PI / 2.5}
+                    maxPolarAngle={Math.PI / 2}
+                  />
+                </Canvas>
+              </div>
 
               {/* Holographic Platform */}
               <div className="relative w-[250px] md:w-[350px] h-[60px] md:h-[80px] perspective-1000 mb-4 z-10">
