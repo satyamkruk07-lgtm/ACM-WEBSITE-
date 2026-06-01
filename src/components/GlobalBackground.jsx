@@ -54,10 +54,10 @@ const GlobalBackground = () => {
         this.baseVy = (Math.random() - 0.5) * 0.3;
         this.vx = this.baseVx;
         this.vy = this.baseVy;
-        // 2px-4px diameter
-        this.radius = Math.random() * 1.5 + 0.5;
-        // Opacity
-        this.baseAlpha = Math.random() * 0.5 + 0.3;
+        // 1px-3px diameter (more visible)
+        this.radius = Math.random() * 1.5 + 1.0;
+        // Opacity 0.4 - 1.0
+        this.baseAlpha = Math.random() * 0.6 + 0.4;
       }
 
       update() {
@@ -124,38 +124,7 @@ const GlobalBackground = () => {
 
   return (
     <div className="fixed inset-0 z-[-1] overflow-hidden bg-[#000000] pointer-events-none">
-      
-      {/* 4. Ambient Glow Layers */}
-      {/* Top Right Blue Glow */}
-      <div 
-        className="absolute -top-[10%] -right-[10%] w-[60vw] h-[60vw] bg-[#3B82F6] rounded-full mix-blend-screen pointer-events-none" 
-        style={{ opacity: 0.12, filter: 'blur(400px)' }} 
-      />
-      
-      {/* Bottom Left Purple Glow */}
-      <div 
-        className="absolute -bottom-[10%] -left-[10%] w-[50vw] h-[50vw] bg-[#A855F7] rounded-full mix-blend-screen pointer-events-none" 
-        style={{ opacity: 0.10, filter: 'blur(400px)' }} 
-      />
-
-      {/* 3. Animated Grid at Bottom (Perspective) */}
-      <div className="absolute bottom-0 left-0 w-full h-[50vh] z-0 overflow-hidden pointer-events-none" style={{ perspective: '1000px' }}>
-        <motion.div 
-          className="absolute inset-[-100%] w-[300%] h-[300%]"
-          style={{
-            backgroundSize: '40px 40px',
-            backgroundImage: 'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)',
-            transformOrigin: 'top center',
-            transform: 'rotateX(75deg) translateY(-20%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, transparent 10%, black 80%, transparent 100%)',
-            maskImage: 'linear-gradient(to bottom, transparent 10%, black 80%, transparent 100%)',
-          }}
-          animate={{ y: [0, 40] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-        />
-      </div>
-
-      {/* 2 & 5. Tech Network Canvas */}
+      {/* 2 & 5. Tech Network Canvas (Stars) */}
       <div className="absolute inset-0 z-10">
         <canvas ref={canvasRef} className="w-full h-full" />
       </div>
