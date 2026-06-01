@@ -5,11 +5,13 @@ import Home from './pages/Home';
 import UpcomingEvents from './pages/UpcomingEvents';
 import PastEvents from './pages/PastEvents';
 import GlobalBackground from './components/GlobalBackground';
+import EventPopup from './components/EventPopup';
 
 function App() {
   return (
     <Router>
       <GlobalBackground />
+      <EventPopup />
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />

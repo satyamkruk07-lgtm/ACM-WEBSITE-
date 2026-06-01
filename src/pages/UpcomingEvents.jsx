@@ -2,30 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FiCalendar, FiClock, FiMapPin, FiArrowRight } from 'react-icons/fi';
 
-const UPCOMING_EVENTS = [
-  {
-    id: 1,
-    title: 'HackNation 2.0',
-    date: '2026-08-15T09:00:00',
-    displayDate: 'August 15, 2026',
-    time: '09:00 AM - 09:00 PM (48 Hours)',
-    venue: 'Main Auditorium, SCET',
-    description: 'Join the ultimate 48-hour coding marathon. Build innovative solutions for real-world problems and win prizes worth 1 Lakh INR.',
-    image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=1200',
-    tags: ['Hackathon', 'Coding', 'Prizes']
-  },
-  {
-    id: 2,
-    title: 'AI/ML Bootcamp',
-    date: '2026-09-01T10:00:00',
-    displayDate: 'September 1, 2026',
-    time: '10:00 AM - 04:00 PM',
-    venue: 'Lab 4, CSE Department',
-    description: 'A hands-on bootcamp covering the fundamentals of Machine Learning, Neural Networks, and practical implementation using Python and TensorFlow.',
-    image: 'https://images.unsplash.com/photo-1485827404727-828b62f462c1?auto=format&fit=crop&q=80&w=1200',
-    tags: ['AI', 'Workshop', 'Python']
-  }
-];
+import { UPCOMING_EVENTS } from '../data/events';
 
 const CountdownTimer = ({ targetDate }) => {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
