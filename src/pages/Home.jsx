@@ -2,6 +2,7 @@ import React from 'react';
 import Hero from '../components/Hero';
 import WelcomeMessage from '../components/WelcomeMessage';
 import VisionMission from '../components/VisionMission';
+import EventGallery from '../components/EventGallery';
 import Timeline from '../components/Timeline';
 import Statistics from '../components/Statistics';
 import OrbitSystem from '../components/OrbitSystem';
@@ -19,6 +20,7 @@ const Home = () => {
       <Hero />
       <WelcomeMessage />
       <VisionMission />
+      <EventGallery />
       <Timeline />
       <Statistics />
       <OrbitSystem />

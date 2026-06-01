@@ -5,11 +5,11 @@ import EventGallery from '../components/EventGallery'; // Reusing the masonry ga
 
 const PAST_HIGHLIGHTS = [
   {
-    title: 'TechNova 2025',
+    title: 'HACKNATION 1.0 2K26',
     description: 'Our flagship hackathon saw record-breaking participation. 50+ teams built incredible solutions over 48 hours.',
     metrics: [
-      { label: 'Participants', value: '300+', icon: FiUsers },
-      { label: 'Projects Built', value: '45', icon: FiStar },
+      { label: 'Participants', value: '600+', icon: FiUsers },
+      { label: 'Projects Built', value: '120+', icon: FiStar },
       { label: 'Prize Pool', value: '₹50K', icon: FiAward }
     ]
   }

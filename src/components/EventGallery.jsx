@@ -2,11 +2,11 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 const EVENTS = [
-  { title: 'TechNova Hackathon', category: 'Competition', height: 'h-96', image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=800' },
-  { title: 'AI Workshop', category: 'Learning', height: 'h-64', image: 'https://images.unsplash.com/photo-1485827404727-828b62f462c1?auto=format&fit=crop&q=80&w=800' },
-  { title: 'Design Sprint', category: 'Workshop', height: 'h-80', image: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80&w=800' },
-  { title: 'Web3 Seminar', category: 'Talk', height: 'h-72', image: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&q=80&w=800' },
-  { title: 'Open Source Day', category: 'Community', height: 'h-96', image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800' },
+  { title: 'HACKNATION 1.0 2K26', category: 'Competition', height: 'h-96', image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=800' },
+  { title: 'HACKNATION 1.0 2K26', category: 'Learning', height: 'h-64', image: 'https://images.unsplash.com/photo-1485827404727-828b62f462c1?auto=format&fit=crop&q=80&w=800' },
+  { title: 'HACKNATION 1.0 2K26', category: 'Workshop', height: 'h-80', image: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80&w=800' },
+  { title: 'HACKNATION 1.0 2K26', category: 'Talk', height: 'h-72', image: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&q=80&w=800' },
+  { title: 'HACKNATION 1.0 2K26', category: 'Community', height: 'h-96', image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800' },
 ];
 
 const EventCard = ({ event, index }) => {
