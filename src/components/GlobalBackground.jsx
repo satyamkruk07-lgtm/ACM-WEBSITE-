@@ -123,7 +123,7 @@ const GlobalBackground = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[-1] overflow-hidden bg-[#000000] pointer-events-none">
+    <div className="fixed inset-0 z-0 overflow-hidden bg-[#000000] pointer-events-none">
       {/* 2 & 5. Tech Network Canvas (Stars) */}
       <div className="absolute inset-0 z-10">
         <canvas ref={canvasRef} className="w-full h-full" />
