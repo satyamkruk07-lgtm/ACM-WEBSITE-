@@ -3,11 +3,11 @@ import { motion } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiTwitter } from 'react-icons/fi';
 
 const BOARD = [
-  { role: 'Chairperson', name: 'Alex Rivera', image: 'https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&q=80&w=400' },
-  { role: 'Vice Chairperson', name: 'Priya Sharma', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=400' },
-  { role: 'Secretary', name: 'David Chen', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400' },
-  { role: 'Treasurer', name: 'Marcus Wong', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400' },
-  { role: 'Joint Secretary', name: 'Emma Davis', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400' },
+  { role: 'Chairperson', name: 'Rifat Parvez', image: '/rifat.jpeg' },
+  { role: 'Vice Chairperson', name: 'Shivam Kumar', image: '/shivam.jpeg' },
+  { role: 'Secretary', name: 'Gaurav Kumar', image: '/gaurav.jpeg' },
+  { role: 'Treasurer', name: 'Aman Bhardwaj', image: '/aman_b.jpeg' },
+  { role: 'Graphic Head', name: 'Kumar Satyam', image: '/kumar_satyam.jpeg' },
 ];
 
 const BoardCard = ({ member, index }) => {
@@ -18,14 +18,14 @@ const BoardCard = ({ member, index }) => {
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
       whileHover={{ scale: 1.05, rotateY: 10, zIndex: 10 }}
-      className="glass-card relative group cursor-pointer perspective-1000"
+      className="glass-card relative group cursor-pointer perspective-1000 h-full"
       style={{ transformStyle: 'preserve-3d' }}
     >
-      <div className="relative overflow-hidden rounded-t-2xl aspect-[4/5]">
+      <div className="relative overflow-hidden rounded-t-2xl aspect-[4/5] bg-black/40">
         <img 
           src={member.image} 
           alt={member.name}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-80" />
         
@@ -70,17 +70,22 @@ const ExecutiveBoard = () => {
           <p className="text-muted max-w-2xl mx-auto text-lg">Meet the dedicated student leaders driving our vision forward.</p>
         </motion.div>
 
-        {/* Chairperson is centered on top */}
-        <div className="flex justify-center mb-8 md:mb-12">
+        {/* Top Leaders */}
+        <div className="flex flex-wrap justify-center gap-8 mb-8 md:mb-12">
           <div className="w-full sm:w-[350px]">
             <BoardCard member={BOARD[0]} index={0} />
+          </div>
+          <div className="w-full sm:w-[350px]">
+            <BoardCard member={BOARD[1]} index={1} />
           </div>
         </div>
 
         {/* Rest of the board */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {BOARD.slice(1).map((member, i) => (
-            <BoardCard key={member.name} member={member} index={i + 1} />
+        <div className="flex flex-wrap justify-center gap-8">
+          {BOARD.slice(2).map((member, i) => (
+            <div key={member.name} className="w-full sm:w-[300px]">
+              <BoardCard member={member} index={i + 2} />
+            </div>
           ))}
         </div>
       </div>
