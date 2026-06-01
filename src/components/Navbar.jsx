@@ -21,8 +21,12 @@ const Navbar = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'glass py-4' : 'bg-transparent py-6'}`}
     >
       <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
-        <Link to="/" className="flex items-center gap-2 cursor-pointer">
+        <Link to="/" className="flex items-center gap-3 cursor-pointer">
           <img src="/logo.png" alt="Shivalik College ACM Logo" className="h-[68px] w-auto object-contain" />
+          <div className="flex flex-col justify-center">
+            <span className="text-xl md:text-2xl font-heading font-black tracking-widest text-white leading-none">ACM</span>
+            <span className="text-[10px] md:text-xs font-mono font-bold tracking-[0.2em] text-secondary leading-none mt-1 uppercase">Shivalik</span>
+          </div>
         </Link>
 
         <ul className="hidden md:flex gap-8 items-center font-medium text-sm text-muted">
