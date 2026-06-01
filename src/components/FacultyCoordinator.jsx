@@ -33,7 +33,7 @@ const FacultyCoordinator = () => {
                 <div className="aspect-[4/5] rounded-2xl overflow-hidden relative group border border-white/10 shadow-[0_0_40px_rgba(37,99,235,0.2)]">
                   <img 
                     src="/kshitij-jain.jpeg" 
-                    alt="Kshitij Jain" 
+                    alt="Er. Kshitij Jain" 
                     className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
@@ -53,7 +53,7 @@ const FacultyCoordinator = () => {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="w-full md:w-2/3"
               >
-                <h3 className="text-4xl font-heading font-black mb-2 text-white">Kshitij Jain</h3>
+                <h3 className="text-4xl font-heading font-black mb-2 text-white">Er. Kshitij Jain</h3>
                 <p className="text-xl text-primary font-medium mb-1">ACM Faculty Coordinator</p>
                 <p className="text-muted mb-8 tracking-wide">Department of Computer Science & Engineering</p>
 

@@ -5,7 +5,7 @@ import { FiLinkedin, FiTwitter, FiGithub, FiMail } from 'react-icons/fi';
 const FACULTY_COORDINATORS = [
   {
     id: 1,
-    name: 'Kshitij Jain',
+    name: 'Er. Kshitij Jain',
     designation: 'ACM Faculty Coordinator',
     image: '/kshitij-jain.jpeg',
     linkedin: '#',
