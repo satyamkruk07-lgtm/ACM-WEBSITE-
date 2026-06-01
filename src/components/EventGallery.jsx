@@ -1,80 +1,93 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const EVENTS = [
-  { title: 'HACKNATION 1.0 2K26', category: 'Competition', height: 'h-96', image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=800' },
-  { title: 'HACKNATION 1.0 2K26', category: 'Learning', height: 'h-64', image: 'https://images.unsplash.com/photo-1485827404727-828b62f462c1?auto=format&fit=crop&q=80&w=800' },
-  { title: 'HACKNATION 1.0 2K26', category: 'Workshop', height: 'h-80', image: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80&w=800' },
-  { title: 'HACKNATION 1.0 2K26', category: 'Talk', height: 'h-72', image: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&q=80&w=800' },
-  { title: 'HACKNATION 1.0 2K26', category: 'Community', height: 'h-96', image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800' },
+  { id: 1, title: 'HACKNATION 1.0 2K26', category: 'Competition', image: '/hacknation/DSC04431.JPG' },
+  { id: 2, title: 'HACKNATION 1.0 2K26', category: 'Learning', image: '/hacknation/DSC04432.JPG' },
+  { id: 3, title: 'HACKNATION 1.0 2K26', category: 'Workshop', image: '/hacknation/DSC04433.JPG' },
+  { id: 4, title: 'HACKNATION 1.0 2K26', category: 'Talk', image: '/hacknation/DSC04434.JPG' },
+  { id: 5, title: 'HACKNATION 1.0 2K26', category: 'Community', image: '/hacknation/DSC04435.JPG' },
+  { id: 6, title: 'HACKNATION 1.0 2K26', category: 'Mentorship', image: '/hacknation/DSC04436.JPG' },
+  { id: 7, title: 'HACKNATION 1.0 2K26', category: 'Project Demo', image: '/hacknation/DSC04437.JPG' },
+  { id: 8, title: 'HACKNATION 1.0 2K26', category: 'Prize Distribution', image: '/hacknation/DSC04438.JPG' },
+  { id: 9, title: 'HACKNATION 1.0 2K26', category: 'Opening Ceremony', image: '/hacknation/DSC04439.JPG' },
+  { id: 10, title: 'HACKNATION 1.0 2K26', category: 'Closing Ceremony', image: '/hacknation/DSC04440.JPG' },
 ];
 
-const EventCard = ({ event, index }) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      className={`relative rounded-2xl overflow-hidden group cursor-pointer mb-6 ${event.height}`}
-    >
-      <img 
-        src={event.image} 
-        alt={event.title}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-      />
-      
-      <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
-      
-      <div className="absolute inset-x-0 bottom-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-        <span className="text-secondary text-sm font-semibold tracking-wider uppercase mb-2 block">
-          {event.category}
-        </span>
-        <h3 className="text-2xl font-heading font-bold text-white">{event.title}</h3>
-      </div>
-    </motion.div>
-  );
-};
-
 const EventGallery = () => {
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -100]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, 100]);
-  const y3 = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % EVENTS.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
-    <section ref={containerRef} className="py-32 relative overflow-hidden bg-transparent">
+    <section className="py-32 relative overflow-hidden bg-transparent">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-16"
         >
           <span className="text-secondary font-mono tracking-widest text-sm uppercase mb-4 block">Gallery</span>
           <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6">Recent <span className="text-gradient">Events</span></h2>
         </motion.div>
 
-        {/* Masonry Layout with Parallax columns */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-          <motion.div style={{ y: y1 }} className="flex flex-col gap-6">
-            <EventCard event={EVENTS[0]} index={0} />
-            <EventCard event={EVENTS[1]} index={1} />
-          </motion.div>
-          <motion.div style={{ y: y2 }} className="flex flex-col gap-6 md:-mt-20">
-            <EventCard event={EVENTS[2]} index={2} />
-            <EventCard event={EVENTS[3]} index={3} />
-          </motion.div>
-          <motion.div style={{ y: y3 }} className="flex flex-col gap-6">
-            <EventCard event={EVENTS[4]} index={4} />
-            {/* Duplicate first event for masonry balance */}
-            <EventCard event={{...EVENTS[0], height: 'h-64'}} index={5} />
-          </motion.div>
+        <div className="relative w-full max-w-5xl mx-auto h-[500px] md:h-[600px] rounded-3xl overflow-hidden glass-card group">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentIndex}
+              initial={{ opacity: 0, scale: 1.05 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8, ease: "easeInOut" }}
+              className="absolute inset-0"
+            >
+              <img 
+                src={EVENTS[currentIndex].image} 
+                alt={EVENTS[currentIndex].title}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80" />
+              
+              <div className="absolute inset-x-0 bottom-0 p-8 md:p-12">
+                <motion.span 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="text-secondary text-sm md:text-base font-semibold tracking-wider uppercase mb-3 block"
+                >
+                  {EVENTS[currentIndex].category}
+                </motion.span>
+                <motion.h3 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="text-3xl md:text-5xl font-heading font-bold text-white"
+                >
+                  {EVENTS[currentIndex].title}
+                </motion.h3>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Navigation Dots */}
+          <div className="absolute bottom-6 right-6 flex gap-2 z-20">
+            {EVENTS.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentIndex(idx)}
+                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                  currentIndex === idx ? 'bg-primary w-8' : 'bg-white/30 hover:bg-white/50'
+                }`}
+                aria-label={`Go to slide ${idx + 1}`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
