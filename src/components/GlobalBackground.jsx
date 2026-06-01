@@ -56,8 +56,8 @@ const GlobalBackground = () => {
         this.vy = this.baseVy;
         // 1px-3px diameter (more visible)
         this.radius = Math.random() * 1.5 + 1.0;
-        // Opacity 0.4 - 1.0
-        this.baseAlpha = Math.random() * 0.6 + 0.4;
+        // Opacity 0.15 - 0.45 (Reduced by 40% to be less distracting)
+        this.baseAlpha = Math.random() * 0.3 + 0.15;
       }
 
       update() {
