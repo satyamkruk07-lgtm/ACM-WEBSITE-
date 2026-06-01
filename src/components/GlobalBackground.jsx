@@ -65,15 +65,26 @@ const GlobalBackground = () => {
         const dy = my - this.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        // Attract to mouse if within 250px
-        if (dist < 250) {
-          this.vx += (dx / dist) * 0.03;
-          this.vy += (dy / dist) * 0.03;
+        // Interactive movement when mouse is near
+        if (dist < 200 && dist > 0) {
+          const force = (200 - dist) / 200;
+          // Slight repel + swirl effect instead of direct attraction to prevent clustering
+          this.vx -= (dx / dist) * force * 0.2;
+          this.vy -= (dy / dist) * force * 0.2;
+          this.vx += (dy / dist) * force * 0.2; // swirl x
+          this.vy -= (dx / dist) * force * 0.2; // swirl y
         }
 
-        // Apply friction and return to base speed
-        this.vx += (this.baseVx - this.vx) * 0.02;
-        this.vy += (this.baseVy - this.vy) * 0.02;
+        // Stronger friction to return to base speed quickly after mouse leaves
+        this.vx += (this.baseVx - this.vx) * 0.05;
+        this.vy += (this.baseVy - this.vy) * 0.05;
+
+        // Apply a strict speed limit to prevent chaotic flying
+        const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+        if (speed > 1.5) {
+          this.vx = (this.vx / speed) * 1.5;
+          this.vy = (this.vy / speed) * 1.5;
+        }
 
         this.x += this.vx;
         this.y += this.vy;
@@ -95,8 +106,8 @@ const GlobalBackground = () => {
 
     const initParticles = () => {
       particles = [];
-      // Create more particles so it looks like a starry field
-      const numParticles = window.innerWidth < 768 ? 60 : 150;
+      // Reduced star count so it's not overwhelming
+      const numParticles = window.innerWidth < 768 ? 30 : 60;
       for (let i = 0; i < numParticles; i++) particles.push(new Particle());
     };
 
