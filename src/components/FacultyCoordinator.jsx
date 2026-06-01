@@ -33,7 +33,7 @@ const FacultyCoordinator = () => {
                 <div className="aspect-[4/5] rounded-2xl overflow-hidden relative group border border-white/10 shadow-[0_0_40px_rgba(37,99,235,0.2)]">
                   <img 
                     src="/kshitij-jain.jpeg" 
-                    alt="Kshitij Jain" 
+                    alt="Er.Kshitij Jain" 
                     className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
