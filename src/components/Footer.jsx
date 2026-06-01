@@ -152,8 +152,12 @@ const Footer = () => {
       <div className="container mx-auto px-6 relative z-10 pointer-events-none">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center gap-2 mb-6">
+            <div className="flex items-center gap-3 mb-6">
               <img src="/logo.png" alt="Shivalik College ACM Logo" className="h-14 w-auto object-contain filter drop-shadow-md" />
+              <div className="flex flex-col justify-center text-left">
+                <span className="text-xl md:text-2xl font-heading font-black tracking-widest text-white leading-none">ACM</span>
+                <span className="text-[10px] md:text-xs font-mono font-bold tracking-[0.2em] text-secondary leading-none mt-1 uppercase">Shivalik</span>
+              </div>
             </div>
             <p className="text-muted max-w-sm">
               Empowering students to explore, innovate, and lead in the ever-evolving world of technology.
