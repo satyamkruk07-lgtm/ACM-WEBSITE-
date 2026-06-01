@@ -10,6 +10,22 @@ const FACULTY_COORDINATORS = [
     image: '/kshitij-jain.jpeg',
     linkedin: '#',
     mail: '#'
+  },
+  {
+    id: 2,
+    name: 'Dr. Santosh Joshi',
+    designation: 'Faculty Coordinator',
+    image: 'https://shivalikcollege.edu.in/wp-content/uploads/2023/11/Santosh-JoshI.jpg',
+    linkedin: '#',
+    mail: '#'
+  },
+  {
+    id: 3,
+    name: 'Ms. Shivali Pundir',
+    designation: 'Faculty Coordinator',
+    image: '/shivali.jpeg',
+    linkedin: '#',
+    mail: '#'
   }
 ];
 
