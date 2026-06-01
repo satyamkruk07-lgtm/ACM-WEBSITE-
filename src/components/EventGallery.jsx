@@ -2,16 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const EVENTS = [
-  { id: 1, title: 'HACKNATION 1.0 2K26', category: 'Competition', image: '/hacknation/DSC04431.JPG' },
-  { id: 2, title: 'HACKNATION 1.0 2K26', category: 'Learning', image: '/hacknation/DSC04432.JPG' },
-  { id: 3, title: 'HACKNATION 1.0 2K26', category: 'Workshop', image: '/hacknation/DSC04433.JPG' },
-  { id: 4, title: 'HACKNATION 1.0 2K26', category: 'Talk', image: '/hacknation/DSC04434.JPG' },
-  { id: 5, title: 'HACKNATION 1.0 2K26', category: 'Community', image: '/hacknation/DSC04435.JPG' },
-  { id: 6, title: 'HACKNATION 1.0 2K26', category: 'Mentorship', image: '/hacknation/DSC04436.JPG' },
-  { id: 7, title: 'HACKNATION 1.0 2K26', category: 'Project Demo', image: '/hacknation/DSC04437.JPG' },
-  { id: 8, title: 'HACKNATION 1.0 2K26', category: 'Prize Distribution', image: '/hacknation/DSC04438.JPG' },
-  { id: 9, title: 'HACKNATION 1.0 2K26', category: 'Opening Ceremony', image: '/hacknation/DSC04439.JPG' },
-  { id: 10, title: 'HACKNATION 1.0 2K26', category: 'Closing Ceremony', image: '/hacknation/DSC04440.JPG' },
+  { id: 1, title: 'HACKNATION 1.0 2K26', category: 'Competition', image: 'https://drive.google.com/uc?export=view&id=1LtWMvzTDbn97nASPD9Y6rvS2o-ppboLl' },
+  { id: 2, title: 'HACKNATION 1.0 2K26', category: 'Learning', image: 'https://drive.google.com/uc?export=view&id=1JAYnWaWN-7dMcGROg8J9ngLy-hAEWcLO' },
+  { id: 3, title: 'HACKNATION 1.0 2K26', category: 'Workshop', image: 'https://drive.google.com/uc?export=view&id=15x5WK-P3lPVM2fl3rOAnUqYmg2yhb8Se' },
+  { id: 4, title: 'HACKNATION 1.0 2K26', category: 'Talk', image: 'https://drive.google.com/uc?export=view&id=1Vo6FFm-vNA1oCjYkjAXgxer_PnNUy0ZQ' },
+  { id: 5, title: 'HACKNATION 1.0 2K26', category: 'Community', image: 'https://drive.google.com/uc?export=view&id=1W_Gj8mHdZD7Rcu2pekZUMpgvbTofa3lY' },
+  { id: 6, title: 'HACKNATION 1.0 2K26', category: 'Mentorship', image: 'https://drive.google.com/uc?export=view&id=1Hqofz6JiJIqO46Gto6N-4xyviMwbXlNb' },
+  { id: 7, title: 'HACKNATION 1.0 2K26', category: 'Project Demo', image: 'https://drive.google.com/uc?export=view&id=1zuj64uri6gH6K0WAeqY-VQMo2saFMaIh' },
+  { id: 8, title: 'HACKNATION 1.0 2K26', category: 'Prize Distribution', image: 'https://drive.google.com/uc?export=view&id=1EvUj-Rvzu3QHyG6cdW255qDHlplA5feV' },
+  { id: 9, title: 'HACKNATION 1.0 2K26', category: 'Opening Ceremony', image: 'https://drive.google.com/uc?export=view&id=1SkfZpL_8lF1M6w9sxJw8-JQwcIiIgKd5' },
+  { id: 10, title: 'HACKNATION 1.0 2K26', category: 'Closing Ceremony', image: 'https://drive.google.com/uc?export=view&id=1R6XDkc98dZ7nZ5FL5cJq7aKQRlMWJeoA' },
 ];
 
 const EventGallery = () => {
