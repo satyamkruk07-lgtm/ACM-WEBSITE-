@@ -22,7 +22,7 @@ const Navbar = () => {
     >
       <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
         <Link to="/" className="flex items-center gap-2 cursor-pointer">
-          <img src="/logo.png" alt="Shivalik College ACM Logo" className="h-12 w-auto object-contain" />
+          <img src="/logo.png" alt="Shivalik College ACM Logo" className="h-[68px] w-auto object-contain" />
         </Link>
 
         <ul className="hidden md:flex gap-8 items-center font-medium text-sm text-muted">

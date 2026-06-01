@@ -30,6 +30,15 @@ const GlobalBackground = () => {
     let animationId;
     let particles = [];
     
+    let mx = -1000;
+    let my = -1000;
+
+    const handleMouse = (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+    };
+    window.addEventListener('mousemove', handleMouse);
+
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -40,16 +49,32 @@ const GlobalBackground = () => {
       constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        // Slow float
-        this.vx = (Math.random() - 0.5) * 0.15;
-        this.vy = (Math.random() - 0.5) * 0.15;
-        // 2px-4px diameter (radius 1-2)
-        this.radius = Math.random() * 1 + 1;
-        // Opacity 0.2 - 0.5
-        this.baseAlpha = Math.random() * 0.3 + 0.2;
+        // Base drift speed
+        this.baseVx = (Math.random() - 0.5) * 0.3;
+        this.baseVy = (Math.random() - 0.5) * 0.3;
+        this.vx = this.baseVx;
+        this.vy = this.baseVy;
+        // 2px-4px diameter
+        this.radius = Math.random() * 1.5 + 0.5;
+        // Opacity
+        this.baseAlpha = Math.random() * 0.5 + 0.3;
       }
 
       update() {
+        const dx = mx - this.x;
+        const dy = my - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        // Attract to mouse if within 250px
+        if (dist < 250) {
+          this.vx += (dx / dist) * 0.03;
+          this.vy += (dy / dist) * 0.03;
+        }
+
+        // Apply friction and return to base speed
+        this.vx += (this.baseVx - this.vx) * 0.02;
+        this.vy += (this.baseVy - this.vy) * 0.02;
+
         this.x += this.vx;
         this.y += this.vy;
 
@@ -70,39 +95,19 @@ const GlobalBackground = () => {
 
     const initParticles = () => {
       particles = [];
-      // Minimal quantity
-      const numParticles = window.innerWidth < 768 ? 20 : 45;
+      // Create more particles so it looks like a starry field
+      const numParticles = window.innerWidth < 768 ? 60 : 150;
       for (let i = 0; i < numParticles; i++) particles.push(new Particle());
     };
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
-      // Update & Draw Nodes
+      // Update & Draw Stars
       particles.forEach(p => {
         p.update();
         p.draw();
       });
-
-      // Draw Connection Lines (Tech Network)
-      ctx.lineWidth = 0.5;
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 150) {
-            // Fade out the line based on distance
-            const lineAlpha = (1 - dist / 150) * 0.15;
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(255, 255, 255, ${lineAlpha})`;
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
-        }
-      }
 
       animationId = requestAnimationFrame(animate);
     };
