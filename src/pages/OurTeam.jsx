@@ -38,15 +38,15 @@ const TeamMemberCard = ({ member, index }) => (
   >
     <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full blur-[50px] -z-10 group-hover:bg-primary/40 transition-colors duration-500" />
     
-    <div className="h-64 w-full overflow-hidden">
+    <div className="h-80 w-full overflow-hidden bg-black/40">
       {member.image ? (
         <img 
           src={member.image} 
           alt={member.name} 
-          className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-100 group-hover:scale-110"
+          className="w-full h-full object-cover object-top transition-all duration-500 scale-100 group-hover:scale-105"
         />
       ) : (
-        <div className="w-full h-full bg-white/5 flex items-center justify-center text-muted">
+        <div className="w-full h-full flex items-center justify-center text-muted">
           No Image
         </div>
       )}
