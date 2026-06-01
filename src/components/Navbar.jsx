@@ -33,6 +33,7 @@ const Navbar = () => {
           <li className="hover:text-white transition-colors cursor-pointer"><Link to="/">Home</Link></li>
           <li className="hover:text-white transition-colors cursor-pointer"><Link to="/upcoming-events">Upcoming Events</Link></li>
           <li className="hover:text-white transition-colors cursor-pointer"><Link to="/past-events">Past Events</Link></li>
+          <li className="hover:text-white transition-colors cursor-pointer"><Link to="/our-team">Our Team</Link></li>
         </ul>
 
         <button className="bg-white/10 hover:bg-white/20 border border-white/20 px-6 py-2 rounded-full font-medium transition-all backdrop-blur-md hidden md:block">

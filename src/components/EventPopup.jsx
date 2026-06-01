@@ -9,10 +9,10 @@ const EventPopup = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Show after 15 seconds
+    // Show after 5 seconds
     const timer = setTimeout(() => {
       setIsVisible(true);
-    }, 15000);
+    }, 5000);
     return () => clearTimeout(timer);
   }, []);
 
