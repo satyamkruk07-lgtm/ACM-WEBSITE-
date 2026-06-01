@@ -14,7 +14,18 @@ const FACULTY_COORDINATORS = [
 ];
 
 const STUDENT_COORDINATORS = [
-  // Placeholder for future students
+  { id: 1, name: 'Rifat Parvez', designation: 'Chairperson', image: '/rifat.jpeg', linkedin: '#', mail: '#' },
+  { id: 2, name: 'Shivam Kumar', designation: 'Vice Chairperson', image: '/shivam.jpeg', linkedin: '#', mail: '#' },
+  { id: 3, name: 'Aman Bhardwaj', designation: 'Treasurer', image: '/aman_b.jpeg', linkedin: '#', mail: '#' },
+  { id: 4, name: 'Gaurav Kumar', designation: 'Secretary', image: '/gaurav.jpeg', linkedin: '#', mail: '#' },
+  { id: 5, name: 'Kumar Satyam', designation: 'Graphic Head', image: '/kumar_satyam.jpeg', linkedin: '#', mail: '#' },
+  { id: 6, name: 'Prashant Sekhar', designation: 'C.A Lead', image: '/prashant.jpeg', linkedin: '#', mail: '#' },
+  { id: 7, name: 'Ishant', designation: 'C.R Head', image: '/ishant.jpeg', linkedin: '#', mail: '#' },
+  { id: 8, name: 'Himanshu Kumar', designation: 'Media Head', image: '/himanshu.jpeg', linkedin: '#', mail: '#' },
+  { id: 9, name: 'Priyanjali', designation: 'Vice Media Head', image: '/priyanjali.jpeg', linkedin: '#', mail: '#' },
+  { id: 10, name: 'Shubham Shah', designation: 'ACM Member', image: '/shubham.jpeg', linkedin: '#', mail: '#' },
+  { id: 11, name: 'Prachi Rawat', designation: 'ACM Member', image: '/prachi.jpeg', linkedin: '#', mail: '#' },
+  { id: 12, name: 'Srishti Raj', designation: 'ACM Member', image: '/srishti.jpeg', linkedin: '#', mail: '#' }
 ];
 
 const TeamMemberCard = ({ member, index }) => (
