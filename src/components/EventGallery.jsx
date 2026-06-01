@@ -55,14 +55,6 @@ const EventGallery = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80" />
               
               <div className="absolute inset-x-0 bottom-0 p-8 md:p-12">
-                <motion.span 
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
-                  className="text-secondary text-sm md:text-base font-semibold tracking-wider uppercase mb-3 block"
-                >
-                  {EVENTS[currentIndex].category}
-                </motion.span>
                 <motion.h3 
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
