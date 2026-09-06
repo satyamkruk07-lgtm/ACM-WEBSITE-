@@ -7,7 +7,7 @@ const BOARD = [
   { role: 'Vice Chairperson', name: 'Shivam Kumar', image: '/shivam.jpeg' },
   { role: 'Secretary', name: 'Gaurav Kumar', image: '/gaurav.jpeg' },
   { role: 'Treasurer', name: 'Aman Bhardwaj', image: '/aman_b.jpeg' },
-  { role: 'Graphic Head', name: 'Kumar Satyam', image: '/kumar_satyam.jpeg' },
+  { role: 'Graphic Head', name: 'Kumar Satyam', image: '/kumar_satyam_new.jpeg', objectPosition: 'object-[center_15%]' },
 ];
 
 const BoardCard = ({ member, index }) => {
@@ -25,7 +25,7 @@ const BoardCard = ({ member, index }) => {
         <img 
           src={member.image} 
           alt={member.name}
-          className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+          className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${member.objectPosition || 'object-top'}`}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-80" />
         
