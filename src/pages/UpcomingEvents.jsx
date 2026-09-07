@@ -119,13 +119,16 @@ const UpcomingEvents = () => {
                     <CountdownTimer targetDate={event.date} />
                   </div>
 
-                  <motion.button 
+                  <motion.a 
+                    href={event.registrationLink || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     className="w-full md:w-auto px-8 py-4 bg-gradient-premium rounded-xl font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(37,99,235,0.4)] group/btn"
                   >
                     Register Now <FiArrowRight className="group-hover/btn:translate-x-1 transition-transform" />
-                  </motion.button>
+                  </motion.a>
                 </div>
 
               </div>

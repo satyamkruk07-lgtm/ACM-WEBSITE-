@@ -18,7 +18,11 @@ const EventPopup = () => {
 
   const handleRegister = () => {
     setIsVisible(false);
-    navigate('/upcoming-events');
+    if (UPCOMING_EVENTS[0]?.registrationLink) {
+      window.open(UPCOMING_EVENTS[0].registrationLink, '_blank');
+    } else {
+      navigate('/upcoming-events');
+    }
   };
 
   if (!UPCOMING_EVENTS || UPCOMING_EVENTS.length === 0) return null;
