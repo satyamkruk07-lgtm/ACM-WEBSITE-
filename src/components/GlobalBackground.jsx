@@ -1,17 +1,24 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 const GlobalBackground = () => {
   const canvasRef = useRef(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
-  // 1. Mouse-following Glow Tracking
   const mouseX = useMotionValue(typeof window !== 'undefined' ? window.innerWidth / 2 : 0);
   const mouseY = useMotionValue(typeof window !== 'undefined' ? window.innerHeight / 2 : 0);
 
   const smoothX = useSpring(mouseX, { stiffness: 50, damping: 20 });
   const smoothY = useSpring(mouseY, { stiffness: 50, damping: 20 });
+  const glowBackground = useTransform(
+    [smoothX, smoothY],
+    ([x, y]) => `radial-gradient(280px circle at ${x}px ${y}px, rgba(59,130,246,0.13), transparent)`
+  );
 
   useEffect(() => {
+    if (prefersReducedMotion) return undefined;
+
     const handleMouseMove = (e) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
@@ -19,17 +26,15 @@ const GlobalBackground = () => {
 
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [mouseX, mouseY]);
+  }, [mouseX, mouseY, prefersReducedMotion]);
 
-  // 2 & 5. Floating Tech Particles & Connection Lines (Tech Network)
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return undefined;
     const ctx = canvas.getContext('2d', { alpha: true });
-    
+
     let animationId;
     let particles = [];
-    
     let mx = -1000;
     let my = -1000;
 
@@ -37,27 +42,17 @@ const GlobalBackground = () => {
       mx = e.clientX;
       my = e.clientY;
     };
-    window.addEventListener('mousemove', handleMouse);
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      initParticles();
-    };
 
     class Particle {
       constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        // Base drift speed
-        this.baseVx = (Math.random() - 0.5) * 0.3;
-        this.baseVy = (Math.random() - 0.5) * 0.3;
+        this.baseVx = (Math.random() - 0.5) * 0.25;
+        this.baseVy = (Math.random() - 0.5) * 0.25;
         this.vx = this.baseVx;
         this.vy = this.baseVy;
-        // 1px-3px diameter (more visible)
-        this.radius = Math.random() * 1.5 + 1.0;
-        // Opacity 0.15 - 0.45 (Reduced by 40% to be less distracting)
-        this.baseAlpha = Math.random() * 0.3 + 0.15;
+        this.radius = Math.random() * 1.4 + 0.9;
+        this.baseAlpha = Math.random() * 0.28 + 0.14;
       }
 
       update() {
@@ -65,31 +60,18 @@ const GlobalBackground = () => {
         const dy = my - this.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        // Interactive movement when mouse is near
-        if (dist < 200 && dist > 0) {
-          const force = (200 - dist) / 200;
-          // Slight repel + swirl effect instead of direct attraction to prevent clustering
-          this.vx -= (dx / dist) * force * 0.2;
-          this.vy -= (dy / dist) * force * 0.2;
-          this.vx += (dy / dist) * force * 0.2; // swirl x
-          this.vy -= (dx / dist) * force * 0.2; // swirl y
+        if (dist < 180 && dist > 0) {
+          const force = (180 - dist) / 180;
+          this.vx -= (dx / dist) * force * 0.16;
+          this.vy -= (dy / dist) * force * 0.16;
         }
 
-        // Stronger friction to return to base speed quickly after mouse leaves
         this.vx += (this.baseVx - this.vx) * 0.05;
         this.vy += (this.baseVy - this.vy) * 0.05;
-
-        // Apply a strict speed limit to prevent chaotic flying
-        const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
-        if (speed > 1.5) {
-          this.vx = (this.vx / speed) * 1.5;
-          this.vy = (this.vy / speed) * 1.5;
-        }
 
         this.x += this.vx;
         this.y += this.vy;
 
-        // Wrap around
         if (this.x < 0) this.x = canvas.width;
         if (this.x > canvas.width) this.x = 0;
         if (this.y < 0) this.y = canvas.height;
@@ -106,51 +88,62 @@ const GlobalBackground = () => {
 
     const initParticles = () => {
       particles = [];
-      // Reduced star count so it's not overwhelming
-      const numParticles = window.innerWidth < 768 ? 30 : 60;
-      for (let i = 0; i < numParticles; i++) particles.push(new Particle());
+      const numParticles = window.innerWidth < 768 ? 28 : 55;
+      for (let i = 0; i < numParticles; i += 1) {
+        particles.push(new Particle());
+      }
+    };
+
+    const drawStatic = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => p.draw());
+    };
+
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initParticles();
+      if (prefersReducedMotion) drawStatic();
     };
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      // Update & Draw Stars
-      particles.forEach(p => {
+      particles.forEach((p) => {
         p.update();
         p.draw();
       });
-
       animationId = requestAnimationFrame(animate);
     };
 
     window.addEventListener('resize', resize);
+    if (!prefersReducedMotion) {
+      window.addEventListener('mousemove', handleMouse);
+    }
+
     resize();
-    animate();
+    if (!prefersReducedMotion) {
+      animate();
+    }
 
     return () => {
       window.removeEventListener('resize', resize);
-      cancelAnimationFrame(animationId);
+      window.removeEventListener('mousemove', handleMouse);
+      if (animationId) cancelAnimationFrame(animationId);
     };
-  }, []);
+  }, [prefersReducedMotion]);
 
   return (
-    <div className="fixed inset-0 z-0 overflow-hidden bg-[#000000] pointer-events-none">
-      {/* 2 & 5. Tech Network Canvas (Stars) */}
+    <div aria-hidden="true" className="fixed inset-0 z-0 overflow-hidden bg-[#000000] pointer-events-none">
       <div className="absolute inset-0 z-10">
         <canvas ref={canvasRef} className="w-full h-full" />
       </div>
 
-      {/* 1. Mouse-following Glow */}
-      <motion.div
-        className="absolute inset-0 z-20 pointer-events-none mix-blend-screen"
-        style={{
-          background: useTransform(
-            [smoothX, smoothY],
-            ([x, y]) => `radial-gradient(300px circle at ${x}px ${y}px, rgba(59,130,246,0.15), transparent)`
-          )
-        }}
-      />
-      
+      {!prefersReducedMotion && (
+        <motion.div
+          className="absolute inset-0 z-20 pointer-events-none mix-blend-screen"
+          style={{ background: glowBackground }}
+        />
+      )}
     </div>
   );
 };

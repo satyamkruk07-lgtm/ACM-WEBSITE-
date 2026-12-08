@@ -1,34 +1,34 @@
-import React from 'react';
 import Hero from '../components/Hero';
 import WelcomeMessage from '../components/WelcomeMessage';
 import VisionMission from '../components/VisionMission';
-import EventGallery from '../components/EventGallery';
+import ChapterHighlights from '../components/ChapterHighlights';
 import Timeline from '../components/Timeline';
-import Statistics from '../components/Statistics';
+import EventsSection from '../components/EventsSection';
+import StudentAchievements from '../components/StudentAchievements';
+import EventGallery from '../components/EventGallery';
 import OrbitSystem from '../components/OrbitSystem';
 import FacultyCoordinator from '../components/FacultyCoordinator';
 import ExecutiveBoard from '../components/ExecutiveBoard';
-import ProjectShowcase from '../components/ProjectShowcase';
-import WallOfFame from '../components/WallOfFame';
-import Testimonials from '../components/Testimonials';
 import JoinACM from '../components/JoinACM';
 import ContactSection from '../components/ContactSection';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const Home = () => {
+  usePageMeta();
+
   return (
     <>
       <Hero />
       <WelcomeMessage />
       <VisionMission />
-      <EventGallery />
+      <ChapterHighlights />
       <Timeline />
-      <Statistics />
+      <EventsSection />
+      <StudentAchievements />
+      <EventGallery />
       <OrbitSystem />
       <FacultyCoordinator />
       <ExecutiveBoard />
-      <ProjectShowcase />
-      <WallOfFame />
-      <Testimonials />
       <JoinACM />
       <ContactSection />
     </>

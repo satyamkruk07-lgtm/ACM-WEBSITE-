@@ -1,28 +1,32 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiCode, FiPenTool, FiFileText, FiCpu } from 'react-icons/fi';
 import { BsRocket } from 'react-icons/bs';
+import { CHAPTER_DOMAINS } from '../data/team';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
-const DOMAINS = [
-  { id: 'tech', label: 'Technical', icon: FiCode, color: '#38BDF8', angle: -90, members: 45, projects: 15, overview: 'Building the digital backbone of ACM, developing platforms, and solving complex algorithmic challenges.' },
-  { id: 'research', label: 'Research', icon: FiCpu, color: '#10B981', angle: -18, members: 12, projects: 5, overview: 'Pushing the boundaries of what is possible in AI, ML, and emerging technologies.' },
-  { id: 'design', label: 'Design', icon: FiPenTool, color: '#8B5CF6', angle: 54, members: 20, projects: 8, overview: 'Crafting pixel-perfect, highly intuitive, and futuristic user experiences.' },
-  { id: 'content', label: 'Content', icon: FiFileText, color: '#EC4899', angle: 126, members: 15, projects: 20, overview: 'Distilling complex technical jargon into engaging, accessible content.' },
-  { id: 'innovation', label: 'Innovation', icon: BsRocket, color: '#F43F5E', angle: 198, members: 18, projects: 6, overview: 'Incubating wild ideas and turning them into viable tech products.' },
-];
+const DOMAIN_ICONS = {
+  tech: FiCode,
+  research: FiCpu,
+  design: FiPenTool,
+  content: FiFileText,
+  innovation: BsRocket,
+};
 
 const OrbitSystem = () => {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const [hoveredDomain, setHoveredDomain] = useState(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
+    if (prefersReducedMotion) return undefined;
+
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return undefined;
     const ctx = canvas.getContext('2d');
     let animationId;
-    
-    // Core center
+
     let centerX = 0;
     let centerY = 0;
 
@@ -39,10 +43,11 @@ const OrbitSystem = () => {
     resize();
 
     const particles = [];
-    
-    // Spawn data particles continuously
+
     const spawnParticle = () => {
-      const activeDomain = hoveredDomain ? DOMAINS.find(d => d.id === hoveredDomain) : DOMAINS[Math.floor(Math.random() * DOMAINS.length)];
+      const activeDomain = hoveredDomain
+        ? CHAPTER_DOMAINS.find((d) => d.id === hoveredDomain)
+        : CHAPTER_DOMAINS[Math.floor(Math.random() * CHAPTER_DOMAINS.length)];
       if (!activeDomain) return;
 
       const nodeEl = document.getElementById(`domain-${activeDomain.id}`);
@@ -53,7 +58,6 @@ const OrbitSystem = () => {
       const targetX = rect.left - containerRect.left + rect.width / 2;
       const targetY = rect.top - containerRect.top + rect.height / 2;
 
-      // 50% chance to flow from core to node, 50% from node to core
       const fromCore = Math.random() > 0.5;
 
       particles.push({
@@ -64,23 +68,21 @@ const OrbitSystem = () => {
         targetX: fromCore ? targetX : centerX,
         targetY: fromCore ? targetY : centerY,
         progress: 0,
-        speed: (hoveredDomain === activeDomain.id) ? 0.02 : 0.005 + Math.random() * 0.005,
+        speed: hoveredDomain === activeDomain.id ? 0.02 : 0.005 + Math.random() * 0.005,
         color: activeDomain.color,
-        size: (hoveredDomain === activeDomain.id) ? 3 : 1.5,
-        domainId: activeDomain.id
+        size: hoveredDomain === activeDomain.id ? 3 : 1.5,
+        domainId: activeDomain.id,
       });
     };
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Spawn new particles occasionally
-      if (Math.random() < (hoveredDomain ? 0.3 : 0.1)) {
+      if (Math.random() < (hoveredDomain ? 0.25 : 0.08)) {
         spawnParticle();
       }
 
-      // Draw connection lines
-      DOMAINS.forEach(domain => {
+      CHAPTER_DOMAINS.forEach((domain) => {
         const nodeEl = document.getElementById(`domain-${domain.id}`);
         if (!nodeEl) return;
 
@@ -88,34 +90,22 @@ const OrbitSystem = () => {
         const containerRect = canvas.getBoundingClientRect();
         const nodeX = rect.left - containerRect.left + rect.width / 2;
         const nodeY = rect.top - containerRect.top + rect.height / 2;
-
         const isHovered = hoveredDomain === domain.id;
 
         ctx.beginPath();
         ctx.moveTo(centerX, centerY);
         ctx.lineTo(nodeX, nodeY);
-        
+
         const grad = ctx.createLinearGradient(centerX, centerY, nodeX, nodeY);
-        grad.addColorStop(0, isHovered ? `${domain.color}80` : 'rgba(255,255,255,0.05)');
-        grad.addColorStop(1, isHovered ? domain.color : 'rgba(255,255,255,0.05)');
-        
+        grad.addColorStop(0, isHovered ? `${domain.color}80` : 'rgba(255,255,255,0.06)');
+        grad.addColorStop(1, isHovered ? domain.color : 'rgba(255,255,255,0.06)');
+
         ctx.strokeStyle = grad;
         ctx.lineWidth = isHovered ? 2 : 1;
         ctx.stroke();
-
-        // Pulsing line effect if hovered
-        if (isHovered) {
-            ctx.beginPath();
-            ctx.moveTo(centerX, centerY);
-            ctx.lineTo(nodeX, nodeY);
-            ctx.strokeStyle = `${domain.color}40`;
-            ctx.lineWidth = 6;
-            ctx.stroke();
-        }
       });
 
-      // Update and draw particles
-      for (let i = particles.length - 1; i >= 0; i--) {
+      for (let i = particles.length - 1; i >= 0; i -= 1) {
         const p = particles[i];
         p.progress += p.speed;
 
@@ -127,15 +117,10 @@ const OrbitSystem = () => {
         p.x = p.startX + (p.targetX - p.startX) * p.progress;
         p.y = p.startY + (p.targetY - p.startY) * p.progress;
 
-        const isHovered = hoveredDomain === p.domainId;
-
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = isHovered ? 15 : 5;
         ctx.fill();
-        ctx.shadowBlur = 0;
       }
 
       animationId = requestAnimationFrame(animate);
@@ -147,161 +132,149 @@ const OrbitSystem = () => {
       window.removeEventListener('resize', resize);
       cancelAnimationFrame(animationId);
     };
-  }, [hoveredDomain]);
+  }, [hoveredDomain, prefersReducedMotion]);
 
   return (
-    <section className="relative min-h-[1000px] py-32 flex flex-col justify-center items-center bg-transparent overflow-hidden font-sans">
-      
-      {/* HEADER */}
-      <div className="container mx-auto px-6 relative z-10 text-center mb-16">
+    <section
+      aria-labelledby="domains-heading"
+      className="py-24 md:py-32 flex flex-col justify-center items-center bg-transparent overflow-hidden"
+    >
+      <div className="container mx-auto px-6 relative z-10 text-center mb-12 lg:mb-16">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <div className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-bold tracking-widest uppercase mb-4 shadow-[0_0_15px_rgba(37,99,235,0.2)]">
-            Command Center
-          </div>
-          <h2 className="text-5xl md:text-6xl font-heading font-black mb-6 text-white tracking-tight">
-            Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] via-[#8B5CF6] to-[#EC4899]">Domains</span>
+          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-secondary text-xs font-mono tracking-widest uppercase mb-4">
+            Chapter Focus Areas
+          </span>
+          <h2
+            id="domains-heading"
+            className="text-4xl md:text-5xl font-heading font-bold mb-4 text-white"
+          >
+            Our <span className="text-gradient">Domains</span>
           </h2>
-          <p className="text-muted max-w-2xl mx-auto text-lg leading-relaxed">
-            A collaborative network of specialized domains working together to drive innovation, technology, creativity, and community growth.
+          <p className="text-muted max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
+            Five collaborative pillars powering technical learning, research, design, storytelling and innovation across ACM Shivalik.
           </p>
         </motion.div>
       </div>
 
-      {/* HOLOGRAM NETWORK CONTAINER */}
-      <div 
-        ref={containerRef} 
-        className="relative w-full max-w-[1200px] h-[700px] flex items-center justify-center z-10 perspective-1000"
+      {/* Mobile & Tablet Clean Responsive Grid (< lg) */}
+      <div className="container mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 gap-5 lg:hidden">
+        {CHAPTER_DOMAINS.map((domain) => {
+          const Icon = DOMAIN_ICONS[domain.id] || FiCode;
+          return (
+            <div
+              key={domain.id}
+              className="glass-card p-6 border border-white/10 flex flex-col gap-3"
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center border border-white/10 bg-black/40">
+                  <Icon className="text-xl" style={{ color: domain.color }} />
+                </div>
+                <div>
+                  <h3 className="text-lg font-heading font-bold text-white">{domain.label}</h3>
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-secondary">
+                    {domain.focusTag}
+                  </p>
+                </div>
+              </div>
+              <p className="text-sm text-muted leading-relaxed">{domain.overview}</p>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Desktop Hologram Network (lg+) */}
+      <div
+        ref={containerRef}
+        className="hidden lg:flex relative w-full max-w-[1160px] h-[680px] items-center justify-center z-10"
       >
-        <canvas 
-          ref={canvasRef} 
+        <canvas
+          ref={canvasRef}
           className="absolute inset-0 z-0 pointer-events-none w-full h-full"
         />
 
-        {/* ACM CORE HUB */}
+        {/* ACM Core Hub */}
         <div className="absolute z-20 flex items-center justify-center pointer-events-none">
-          {/* Reactive Hover Burst */}
-          <motion.div 
-            animate={{ 
-              scale: hoveredDomain ? 1.5 : 1, 
-              opacity: hoveredDomain ? 0.6 : 0.2 
-            }}
-            transition={{ type: "spring", stiffness: 200, damping: 20 }}
-            className="absolute inset-0 rounded-full blur-[60px]"
-            style={{ 
-              backgroundColor: hoveredDomain ? DOMAINS.find(d => d.id === hoveredDomain)?.color : '#2563EB' 
-            }}
-          />
-          
-          <div className="relative w-48 h-48 rounded-full bg-[#050505]/80 backdrop-blur-2xl border border-white/10 flex flex-col items-center justify-center shadow-[0_0_60px_rgba(37,99,235,0.3)] z-10">
-            {/* Inner holographic rings */}
-            <div className="absolute inset-2 rounded-full border border-white/5 border-dashed animate-[spin_20s_linear_infinite]" />
-            <div className="absolute inset-4 rounded-full border border-primary/20 border-dotted animate-[spin_15s_linear_infinite_reverse]" />
-            <div className="absolute inset-6 rounded-full border border-[#8B5CF6]/20 border-solid animate-[spin_25s_linear_infinite]" />
-            
-            <span className="font-heading font-black text-5xl text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.5)]">ACM</span>
-            <span className="text-[#38BDF8] text-[10px] font-mono tracking-[0.4em] mt-2 uppercase font-bold">Core Engine</span>
+          <div className="relative w-44 h-44 rounded-full bg-[#050811]/90 backdrop-blur-2xl border border-white/15 flex flex-col items-center justify-center shadow-[0_0_50px_rgba(37,99,235,0.28)] z-10">
+            <div className="absolute inset-2 rounded-full border border-white/10 border-dashed" />
+            <div className="absolute inset-5 rounded-full border border-primary/25 border-dotted" />
+            <span className="font-heading font-black text-4xl text-white">ACM</span>
+            <span className="text-secondary text-[10px] font-mono tracking-[0.35em] mt-2 uppercase font-bold">
+              Shivalik
+            </span>
           </div>
         </div>
 
-        {/* 5 FLOATING DOMAIN CARDS (ORBITING) */}
-        <motion.div 
-          className="absolute inset-0 z-30"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-        >
-          {DOMAINS.map((domain, index) => {
-          // Calculate circular positions mathematically
-          const radius = typeof window !== 'undefined' && window.innerWidth < 768 ? 150 : 350; // Responsive radius
-          const radian = (domain.angle * Math.PI) / 180;
-          const x = Math.cos(radian) * radius;
-          const y = Math.sin(radian) * radius;
-          const isHovered = hoveredDomain === domain.id;
-          const isAnyHovered = hoveredDomain !== null;
+        {/* 5 Domain Cards */}
+        <div className="absolute inset-0 z-30">
+          {CHAPTER_DOMAINS.map((domain) => {
+            const Icon = DOMAIN_ICONS[domain.id] || FiCode;
+            const radius = 290;
+            const radian = (domain.angle * Math.PI) / 180;
+            const x = Math.cos(radian) * radius;
+            const y = Math.sin(radian) * radius;
+            const isHovered = hoveredDomain === domain.id;
+            const isAnyHovered = hoveredDomain !== null;
 
-          return (
-            <div
-              key={`wrapper-${domain.id}`}
-              className="absolute top-1/2 left-1/2"
-              style={{
-                transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`
-              }}
-            >
-              {/* Counter-rotation to keep cards upright */}
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+            return (
+              <div
+                key={domain.id}
+                className="absolute top-1/2 left-1/2"
+                style={{
+                  transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
+                }}
               >
                 <motion.div
                   id={`domain-${domain.id}`}
-                  initial={{ y: 0 }}
-                  animate={{ 
-                    y: isHovered ? -10 : [0, -15, 0], // Bobbing effect when not hovered
-                    scale: isHovered ? 1.05 : (isAnyHovered ? 0.95 : 1),
-                    opacity: isAnyHovered && !isHovered ? 0.4 : 1
+                  animate={{
+                    scale: isHovered ? 1.04 : isAnyHovered ? 0.97 : 1,
+                    opacity: isAnyHovered && !isHovered ? 0.55 : 1,
                   }}
-                  transition={{ 
-                    y: { duration: 4 + index, repeat: Infinity, ease: "easeInOut" },
-                    scale: { type: "spring", stiffness: 300, damping: 20 },
-                    opacity: { duration: 0.3 }
-                  }}
+                  transition={{ duration: 0.25 }}
                   onMouseEnter={() => setHoveredDomain(domain.id)}
                   onMouseLeave={() => setHoveredDomain(null)}
+                  onFocus={() => setHoveredDomain(domain.id)}
+                  onBlur={() => setHoveredDomain(null)}
+                  tabIndex={0}
+                  className="relative flex flex-col p-5 w-[250px] rounded-2xl bg-[#0B1020]/80 backdrop-blur-xl border border-white/15 cursor-pointer overflow-hidden transition-colors focus-visible:outline-2 focus-visible:outline-secondary"
+                  style={{
+                    borderColor: isHovered ? `${domain.color}90` : 'rgba(255,255,255,0.12)',
+                  }}
                 >
-              {/* Glassmorphism Card */}
-              <div 
-                className="relative flex flex-col p-5 w-[260px] rounded-2xl bg-[#0B1020]/60 backdrop-blur-xl border border-white/10 cursor-pointer overflow-hidden transition-all duration-300"
-                style={{ 
-                  boxShadow: isHovered ? `0 20px 50px -10px ${domain.color}50, inset 0 0 20px ${domain.color}20` : '0 10px 30px -10px rgba(0,0,0,0.8)',
-                  borderColor: isHovered ? `${domain.color}80` : 'rgba(255,255,255,0.1)'
-                }}
-              >
-                {/* Glow Background inside card */}
-                <div 
-                  className="absolute -top-10 -right-10 w-32 h-32 rounded-full blur-[40px] opacity-30 transition-opacity duration-300"
-                  style={{ backgroundColor: domain.color, opacity: isHovered ? 0.6 : 0.2 }}
-                />
-
-                <div className="flex items-center gap-4 relative z-10 mb-2">
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center border border-white/10 bg-black/40 shadow-inner">
-                    <domain.icon className="text-2xl" style={{ color: domain.color }} />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-white tracking-wide">{domain.label}</h3>
-                    <div className="text-[10px] uppercase tracking-wider text-muted font-mono">{domain.members} Members</div>
-                  </div>
-                </div>
-
-                {/* Expandable Description Area */}
-                <AnimatePresence>
-                  {isHovered && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                      animate={{ height: 'auto', opacity: 1, marginTop: 12 }}
-                      exit={{ height: 0, opacity: 0, marginTop: 0 }}
-                      className="relative z-10 overflow-hidden"
-                    >
-                      <p className="text-sm text-gray-300 leading-relaxed mb-4">
-                        {domain.overview}
-                      </p>
-                      <div className="flex items-center justify-between border-t border-white/10 pt-3 text-xs">
-                        <span className="text-muted">Active Projects:</span>
-                        <span className="font-bold text-white">{domain.projects}</span>
+                  <div className="flex items-center gap-3.5 relative z-10">
+                    <div className="w-11 h-11 rounded-xl flex items-center justify-center border border-white/10 bg-black/40 shrink-0">
+                      <Icon className="text-xl" style={{ color: domain.color }} />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-heading font-bold text-white truncate">
+                        {domain.label}
+                      </h3>
+                      <div className="text-[10px] uppercase tracking-wider text-muted font-mono truncate">
+                        {domain.focusLabel}
                       </div>
-                    </motion.div>
-                  )}
-                  </AnimatePresence>
+                    </div>
+                  </div>
 
-                </div>
-              </motion.div>
-            </motion.div>
-          </div>
-        );
-        })}
-        </motion.div>
+                  <AnimatePresence>
+                    {isHovered && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                        animate={{ height: 'auto', opacity: 1, marginTop: 12 }}
+                        exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                        className="relative z-10 overflow-hidden"
+                      >
+                        <p className="text-xs text-white/85 leading-relaxed">{domain.overview}</p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
