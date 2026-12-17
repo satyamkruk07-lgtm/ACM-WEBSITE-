@@ -9,7 +9,6 @@ import EventGallery from '../components/EventGallery';
 import OrbitSystem from '../components/OrbitSystem';
 import FacultyCoordinator from '../components/FacultyCoordinator';
 import ExecutiveBoard from '../components/ExecutiveBoard';
-import JoinACM from '../components/JoinACM';
 import ContactSection from '../components/ContactSection';
 import { usePageMeta } from '../hooks/usePageMeta';
 
@@ -29,7 +28,6 @@ const Home = () => {
       <OrbitSystem />
       <FacultyCoordinator />
       <ExecutiveBoard />
-      <JoinACM />
       <ContactSection />
     </>
   );

@@ -127,18 +127,6 @@ const Navbar = () => {
     }
   };
 
-  const handleJoinClick = () => {
-    closeMobileMenu();
-    if (location.pathname === '/') {
-      const target = document.getElementById('join');
-      if (target) {
-        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
-      }
-    } else {
-      navigate('/#join');
-    }
-  };
-
   return (
     <header>
       <motion.nav
@@ -200,16 +188,6 @@ const Navbar = () => {
             })}
           </ul>
 
-          <div className="hidden lg:flex items-center shrink-0">
-            <button
-              type="button"
-              onClick={handleJoinClick}
-              className="bg-white/10 hover:bg-primary/80 border border-white/20 hover:border-primary px-5 py-2 rounded-full text-sm font-semibold text-white transition-all backdrop-blur-md cursor-pointer focus-visible:outline-2 focus-visible:outline-secondary"
-            >
-              Join ACM
-            </button>
-          </div>
-
           {/* Mobile & Tablet Menu Toggle */}
           <button
             type="button"
@@ -255,13 +233,6 @@ const Navbar = () => {
                     </Link>
                   );
                 })}
-                <button
-                  type="button"
-                  onClick={handleJoinClick}
-                  className="mt-2 w-full py-3 rounded-xl bg-gradient-premium text-white font-semibold text-sm cursor-pointer"
-                >
-                  Join ACM Chapter
-                </button>
               </div>
             </motion.div>
           )}
