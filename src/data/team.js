@@ -76,7 +76,6 @@ export const STUDENT_COORDINATORS = [
     name: 'Kumar Satyam',
     designation: 'Graphic Head',
     image: '/kumar_satyam_new.jpeg',
-    teamPageImage: '/kumar_satyam.jpeg',
     objectPosition: 'object-[center_15%]',
     executiveBoard: true,
     linkedin: null,
